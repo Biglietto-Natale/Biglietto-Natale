@@ -62,6 +62,43 @@
   #fxCanvas { z-index: 50; }
 
   /* Pulsante musica (pillola discreta con equalizzatore) in alto a destra */
+  .lang-pill {
+    position: fixed;
+    top: max(12px, env(safe-area-inset-top));
+    left: max(12px, env(safe-area-inset-left));
+    z-index: 60;
+    height: 36px;
+    padding: 3px;
+    border-radius: 999px;
+    background: rgba(6, 23, 17, 0.86);
+    border: 1px solid rgba(212, 175, 55, 0.56);
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.36);
+    user-select: none;
+  }
+  .lang-btn {
+    border: none;
+    background: transparent;
+    color: var(--gold-light);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    height: 28px;
+    padding: 0 10px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background-color 0.18s ease, color 0.18s ease;
+  }
+  .lang-btn.is-active {
+    background: linear-gradient(135deg, #f4df8f 0%, #d4af37 100%);
+    color: #062111;
+  }
+
   .music-pill {
     position: fixed;
     top: max(12px, env(safe-area-inset-top));
@@ -732,6 +769,10 @@
 <canvas id="snowCanvas" aria-hidden="true"></canvas>
 <canvas id="fxCanvas" aria-hidden="true"></canvas>
 
+<div class="lang-pill" role="group" aria-label="Language / Lingua">
+  <button type="button" class="lang-btn is-active" data-lang="it" aria-pressed="true">IT</button>
+  <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+</div>
 <button type="button" id="musicPill" class="music-pill is-muted" aria-label="Attiva o disattiva musica natalizia" aria-pressed="false">
   <span class="eq-bars" aria-hidden="true"><span></span><span></span><span></span></span>
   <span id="musicLabel">Musica</span>
@@ -739,15 +780,12 @@
 
 <main class="page">
   <div class="wrap">
-    <div style="width:100%;padding:8px 12px;border-radius:12px;background:rgba(245,166,35,0.16);border:1px solid rgba(255,224,130,0.65);color:#fff3c4;font-size:11.5px;text-align:center;letter-spacing:0.04em;">
-      🧪 <strong>FILE DI TEST</strong> · Mittente: <strong>NICOLAS</strong> · <a href="?crea=1" style="color:#ffe299;text-decoration:underline;">Apri pannello ?crea=1</a>
-    </div>
     <header class="hero">
-      <div class="eyebrow">Edizione Speciale 2026</div>
-      <h1>Gratta &amp; Vinci di Natale</h1>
-      <div class="sender-badge"><span>🎄</span><span>Un augurio di Natale da <strong>Nicolas</strong></span></div>
+      <div class="eyebrow" id="eyebrowText">Edizione Speciale 2026</div>
+      <h1 id="heroTitle">Gratta &amp; Vinci di Natale</h1>
+      <div class="sender-badge"><span>🎄</span><span id="senderBadgeText">Un augurio di Natale da <strong>Nicolas</strong></span></div>
       <div class="recipient-pill"><span>✨</span> <span id="recipientText">Un pensiero <strong>per te</strong></span></div>
-      <p class="hero-sub">Strofina le 3 aree dorate per scoprire l’augurio, il tuo regalo bonus e il portafortuna per il 2027.</p>
+      <p class="hero-sub" id="heroSub">Strofina le 3 aree dorate per scoprire l’augurio, il tuo regalo bonus e il portafortuna per il 2027.</p>
     </header>
 
     <section class="ticket" aria-label="Biglietto Gratta e Vinci di Natale 2026">
@@ -755,7 +793,7 @@
       <span class="notch notch-right" aria-hidden="true"></span>
 
       <div class="ticket-head">
-        <span class="ticket-brand" style="font-size:12px;color:#fff3c4;">🎄 Da NICOLAS · 2026</span>
+        <span class="ticket-brand" id="ticketBrand" style="font-size:12px;color:#fff3c4;">🎄 Da NICOLAS · 2026</span>
         <span class="progress-badge" id="progressBadge">0 / 3 scoperte</span>
       </div>
 
@@ -763,7 +801,7 @@
         <!-- Zona 1: Augurio di Natale -->
         <div class="zone-block" id="zoneBlock0">
           <div class="zone-head">
-            <span class="zone-title">✨ Augurio di Natale</span>
+            <span class="zone-title" id="zoneTitle0">✨ Augurio di Natale</span>
             <span class="zone-status" id="zoneStatus0">Da grattare</span>
           </div>
           <div class="scratch-frame">
@@ -778,7 +816,7 @@
         <!-- Zona 2: Regalo Bonus -->
         <div class="zone-block" id="zoneBlock1">
           <div class="zone-head">
-            <span class="zone-title">🎁 Il tuo Regalo Bonus</span>
+            <span class="zone-title" id="zoneTitle1">🎁 Il tuo Regalo Bonus</span>
             <span class="zone-status" id="zoneStatus1">Da grattare</span>
           </div>
           <div class="scratch-frame is-prize">
@@ -795,7 +833,7 @@
         <!-- Zona 3: Portafortuna 2027 -->
         <div class="zone-block" id="zoneBlock2">
           <div class="zone-head">
-            <span class="zone-title">🍀 Portafortuna 2027</span>
+            <span class="zone-title" id="zoneTitle2">🍀 Portafortuna 2027</span>
             <span class="zone-status" id="zoneStatus2">Da grattare</span>
           </div>
           <div class="scratch-frame">
@@ -808,18 +846,18 @@
         </div>
       </div>
       <div style="position:relative;z-index:2;margin-top:14px;padding-top:10px;border-top:1px solid rgba(212,175,55,0.2);text-align:center;font-family:var(--font-serif);font-size:13px;letter-spacing:0.06em;color:var(--gold-light);">
-        Firmato con affetto: <strong style="color:var(--gold-bright);font-size:14px;">NICOLAS</strong>
+        <span id="footerSignText">Firmato con affetto:</span> <strong style="color:var(--gold-bright);font-size:14px;">NICOLAS</strong>
       </div>
     </section>
 
     <!-- Card finale: compare appena viene scoperta la zona premio -->
     <section class="claim-card" id="claimCard" aria-live="polite">
-      <h2 class="claim-title">Ora ricordami il premio che hai vinto!</h2>
-      <div style="font-size:12px;color:var(--gold-light);margin-top:-6px;">Destinatario: <strong>Nicolas</strong></div>
+      <h2 class="claim-title" id="claimTitle">Ora ricordami il premio che hai vinto!</h2>
+      <div id="claimRecipientLine" style="font-size:12px;color:var(--gold-light);margin-top:-6px;">Destinatario: <strong>Nicolas</strong></div>
       <p class="claim-preview" id="claimPreview"></p>
       <div class="claim-actions">
         <a class="btn btn-wa" id="waShareBtn" href="#" target="_blank" rel="noopener noreferrer">
-          <span>💬</span><span>Invia su WhatsApp</span>
+          <span>💬</span><span id="waBtnLabel">Invia su WhatsApp</span>
         </a>
         <button type="button" class="btn btn-copy" id="copyResultBtn">
           <span>📋</span><span id="copyBtnLabel">Copia risultato</span>
@@ -888,6 +926,128 @@
   var IDB_KEY = "ticket_v2_3";
   var SIG_SALT = "Natale2026::GrattaVinci::v2.3::Lock";
   var REVEAL_THRESHOLD = 0.48;
+
+  var LANG_STORAGE_KEY = "natale2026_lang";
+  var currentLang = "it";
+  try {
+    var savedLang = localStorage.getItem(LANG_STORAGE_KEY);
+    if (savedLang === "en" || savedLang === "it") currentLang = savedLang;
+  } catch (e) {}
+
+  var WISHES_EN = ["May this Christmas bring you the serenity of simple things, genuine laughter, and the warmth of those who love you.", "Wishing you slow days, tables full of affection, and the lightness of being right where you want to be.", "May the lights of this season illuminate what you have built and make room for wonderful new surprises.", "A peaceful Christmas full of long hugs, unhurried talks, and moments to remember all year long.", "Wishing you peace when you need it, enthusiasm when it counts, and a touch of magic even on ordinary days.", "May the scent of these holidays bring you calm, sincere smiles, and great company.", "Merry Christmas: may heavy thoughts stay outside the door and only warmth and lightheartedness remain inside.", "Wishing you a Christmas as bright as lit shop windows and as soft as a blanket on the couch.", "May every toast of the season be a thank-you for what has been and a smile for what is to come.", "Wishing you time to savor every moment without rush, among little joys, good food, and people who make you feel good.", "May this Christmas return all the good energy you have given to others this year.", "Merry Christmas from the heart: may you always feel surrounded by the right affection, even from afar.", "Wishing you a light, sincere holiday with no strict rules: just joy, rest, and a few extra sweets.", "May health, peace of heart, and the desire to smile often never be missing under the tree.", "Warm wishes for serene days, contagious laughter, and dreams beginning to take shape.", "May the magic of Christmas stay with you well past December, in the small gestures of every day.", "Wishing you an authentic, warm Christmas full of the people who make everything easier.", "May these holidays be a sweet pause, made of quiet dreams, cheerful toasts, and zero worries.", "Merry Christmas: wishing you encounters that warm the heart, good news, and plenty of quality time.", "May the snow of dreams and candlelight bring you a truly special, unforgettable Christmas.", "Wishing you a smiling close to 2026 and a new chapter full of things that truly feel like you.", "May your home never lack a hot coffee, a quick joke, and a reason to toast together.", "Merry Christmas: fewer rushes, more hugs, and all the time in the world for what you truly love.", "Wishing you precious days to share, new memories to keep, and a light, happy heart.", "May this Christmas be the start of a serene, generous season full of small, great satisfactions."];
+  var LUCK_EN = ["In 2027 you will find a simple solution to something that felt complicated.", "An unexpected encounter will bring a breeze of fresh ideas and good humor.", "You will have the courage to say yes to something you postponed — and it will be the right choice.", "A small daily habit will give you a big satisfaction by spring.", "2027 holds at least one trip or getaway you will remember with a smile for years.", "Your words will arrive at the exact moment someone needed to hear them.", "The finest luck will knock softly: keep an eye on quiet opportunities.", "A project tucked in a drawer will return to the table in the right light.", "In 2027 you will learn to let go of what weighs you down and make room for what shines.", "You will receive good news on a day you thought was completely ordinary.", "Your intuition will guide you past obstacles and straight to a welcome surprise.", "You will find more time for yourself without giving up the people you love.", "A sudden laugh will break the tension and open a great collaboration.", "Summer 2027 will bring a special sunset and a kept promise.", "People will recognize your effort even when you thought it went unnoticed.", "You will have the lightness to laugh at a small mishap and turn it into a great story.", "A door that seemed half-closed will open with less effort than expected.", "2027 will be generous with lively tables, sincere toasts, and new complicity.", "You will step off the usual road and discover a view you will truly love.", "Someone dear to you will surprise you with a simple, unforgettable gesture.", "The steadiness you built in recent months will bear real, well-earned fruit.", "You will always have the right song in your headphones and a place that feels like home.", "A little luck will arrive right when you stop looking for it and enjoy the moment.", "The new year will bring balance: a clear mind, steady steps, and a warm heart.", "In 2027 you will often find yourself saying: “Thank goodness it happened just like that!”."];
+
+  var I18N = {
+    it: {
+      pageTitle: "Gratta e Vinci di Natale 2026 — Da Nicolas",
+      eyebrow: "Edizione Speciale 2026",
+      heroTitle: "Gratta &amp; Vinci di Natale",
+      senderBadge: "Un augurio di Natale da <strong>Nicolas</strong>",
+      recipientPrefix: "Per ",
+      recipientDefaultPrefix: "Un pensiero ",
+      recipientDefaultName: "per te",
+      heroSub: "Strofina le 3 aree dorate per scoprire l’augurio, il tuo regalo bonus e il portafortuna per il 2027.",
+      ticketBrand: "🎄 Da NICOLAS · 2026",
+      zoneTitle0: "✨ Augurio di Natale",
+      zoneTitle1: "🎁 Il tuo Regalo Bonus",
+      zoneTitle2: "🍀 Portafortuna 2027",
+      statusPending: "Da grattare",
+      statusRevealed: "Scoperta ✓",
+      tapReveal: "Tocca per scoprire",
+      foilText: "✦  GRATTA QUI  ✦",
+      progressAll: "✨ Tutte scoperte",
+      progressFmt: "{n} / 3 scoperte",
+      footerSign: "Firmato con affetto:",
+      claimTitle: "Ora ricordami il premio che hai vinto!",
+      claimRecipient: "Destinatario: <strong>Nicolas</strong>",
+      waShare: "Invia su WhatsApp",
+      copyResult: "Copia risultato",
+      copiedResult: "Messaggio copiato!",
+      copyError: "Errore copia",
+      lockNote: "🔒 Biglietto unico salvato · Nessuna nuova estrazione",
+      musicOn: "Musica",
+      musicOff: "Musica off",
+      prizes: {
+        caffe: {
+          badge: "REGALO BONUS",
+          label: "Caffè offerto",
+          subtitle: "Alla prima occasione in cui ci vediamo!",
+          message: "Ehi Nicolas! Ho appena grattato il biglietto di Natale 2026… ora mi devi un caffè! ☕😉🎄"
+        },
+        aperitivo: {
+          badge: "COLPACCIO NATALIZIO",
+          label: "Aperitivo offerto",
+          subtitle: "Premio raro! Alla prima occasione in cui ci vediamo!",
+          message: "Ehi Nicolas! Ho appena grattato il biglietto di Natale 2026… colpaccio, ora mi devi un aperitivo! 🥂🥳🎄✨"
+        }
+      },
+      inviteFmt: function(greeting, link) {
+        return greeting + "Nicolas ti ha preparato un Gratta e Vinci di Natale 2026 🎄✨ Apri e gratta qui: " + link;
+      }
+    },
+    en: {
+      pageTitle: "Christmas Scratch Card 2026 — From Nicolas",
+      eyebrow: "Special Edition 2026",
+      heroTitle: "Christmas Scratch Card",
+      senderBadge: "Christmas wishes from <strong>Nicolas</strong>",
+      recipientPrefix: "For ",
+      recipientDefaultPrefix: "A thought ",
+      recipientDefaultName: "for you",
+      heroSub: "Scratch the 3 golden areas to reveal your wish, bonus gift, and 2027 lucky charm.",
+      ticketBrand: "🎄 From NICOLAS · 2026",
+      zoneTitle0: "✨ Christmas Wish",
+      zoneTitle1: "🎁 Your Bonus Gift",
+      zoneTitle2: "🍀 2027 Lucky Charm",
+      statusPending: "Scratch me",
+      statusRevealed: "Revealed ✓",
+      tapReveal: "Tap to reveal",
+      foilText: "✦  SCRATCH HERE  ✦",
+      progressAll: "✨ All revealed",
+      progressFmt: "{n} / 3 revealed",
+      footerSign: "Signed with love:",
+      claimTitle: "Now remind me which prize you won!",
+      claimRecipient: "Recipient: <strong>Nicolas</strong>",
+      waShare: "Send on WhatsApp",
+      copyResult: "Copy result",
+      copiedResult: "Message copied!",
+      copyError: "Copy failed",
+      lockNote: "🔒 Single ticket saved · No new draw",
+      musicOn: "Music",
+      musicOff: "Music off",
+      prizes: {
+        caffe: {
+          badge: "BONUS GIFT",
+          label: "Coffee on me",
+          subtitle: "Next time we meet!",
+          message: "Hey Nicolas! I just scratched the 2026 Christmas card… now you owe me a coffee! ☕😉🎄"
+        },
+        aperitivo: {
+          badge: "HOLIDAY JACKPOT",
+          label: "Aperitivo on me",
+          subtitle: "Rare prize! Next time we meet!",
+          message: "Hey Nicolas! I just scratched the 2026 Christmas card… jackpot, now you owe me an aperitivo! 🥂🥳🎄✨"
+        }
+      },
+      inviteFmt: function(greeting, link) {
+        return greeting + "Nicolas made you a 2026 Christmas Scratch Card 🎄✨ Open and scratch here: " + link;
+      }
+    }
+  };
+
+  function getPrizeLocalized(prizeId) {
+    var base = PRIZES[prizeId] || PRIZES.caffe;
+    var loc = (I18N[currentLang] && I18N[currentLang].prizes && I18N[currentLang].prizes[base.id]) || I18N.it.prizes.caffe;
+    return {
+      id: base.id,
+      weight: base.weight,
+      rare: base.rare,
+      icon: base.icon,
+      badge: loc.badge,
+      label: loc.label,
+      subtitle: loc.subtitle,
+      message: loc.message
+    };
+  }
 
   var WISHES = [
     "Che questo Natale ti porti la serenità delle cose semplici, risate vere e il calore di chi ti vuole bene.",
@@ -1406,7 +1566,8 @@
       pillEl.classList.toggle("is-muted", !active);
       pillEl.setAttribute("aria-pressed", active ? "true" : "false");
       if (labelEl) {
-        labelEl.textContent = active ? "Musica" : "Musica off";
+        var dictM = I18N[currentLang] || I18N.it;
+        labelEl.textContent = active ? dictM.musicOn : dictM.musicOff;
       }
     }
 
@@ -1811,28 +1972,65 @@
     });
   }
 
+  function applyStaticTranslations() {
+    var d = I18N[currentLang] || I18N.it;
+    document.documentElement.lang = currentLang;
+    document.title = d.pageTitle;
+    var el;
+    if ((el = document.getElementById("eyebrowText"))) el.textContent = d.eyebrow;
+    if ((el = document.getElementById("heroTitle"))) el.innerHTML = d.heroTitle;
+    if ((el = document.getElementById("senderBadgeText"))) el.innerHTML = d.senderBadge;
+    if ((el = document.getElementById("heroSub"))) el.textContent = d.heroSub;
+    if ((el = document.getElementById("ticketBrand"))) el.textContent = d.ticketBrand;
+    if ((el = document.getElementById("zoneTitle0"))) el.textContent = d.zoneTitle0;
+    if ((el = document.getElementById("zoneTitle1"))) el.textContent = d.zoneTitle1;
+    if ((el = document.getElementById("zoneTitle2"))) el.textContent = d.zoneTitle2;
+    if ((el = document.getElementById("footerSignText"))) el.textContent = d.footerSign;
+    if ((el = document.getElementById("claimTitle"))) el.textContent = d.claimTitle;
+    if ((el = document.getElementById("claimRecipientLine"))) el.innerHTML = d.claimRecipient;
+    if ((el = document.getElementById("waBtnLabel"))) el.textContent = d.waShare;
+    if ((el = document.getElementById("lockNote"))) el.textContent = d.lockNote;
+    var revealBtns = document.querySelectorAll("[data-reveal]");
+    for (var b = 0; b < revealBtns.length; b++) revealBtns[b].textContent = d.tapReveal;
+    for (var i = 0; i < 3; i++) {
+      var st = document.getElementById("zoneStatus" + i);
+      if (st && ticket) st.textContent = ticket.revealed[i] ? d.statusRevealed : d.statusPending;
+    }
+    var langBtns = document.querySelectorAll(".lang-btn");
+    for (var k = 0; k < langBtns.length; k++) {
+      var active = langBtns[k].getAttribute("data-lang") === currentLang;
+      langBtns[k].classList.toggle("is-active", active);
+      langBtns[k].setAttribute("aria-pressed", active ? "true" : "false");
+    }
+    ChristmasMusicBox.init();
+  }
+
   function renderTicket() {
+    applyStaticTranslations();
+    var d = I18N[currentLang] || I18N.it;
     var recipientEl = document.getElementById("recipientText");
     var displayName = ticket.name || params.nome;
     if (recipientEl) {
       recipientEl.textContent = "";
-      var prefix = document.createTextNode(displayName ? "Per " : "Un pensiero ");
+      var prefix = document.createTextNode(displayName ? d.recipientPrefix : d.recipientDefaultPrefix);
       var strong = document.createElement("strong");
-      strong.textContent = displayName || "per te";
+      strong.textContent = displayName || d.recipientDefaultName;
       recipientEl.appendChild(prefix);
       recipientEl.appendChild(strong);
     }
 
+    var wishList = currentLang === "en" ? WISHES_EN : WISHES;
+    var luckList = currentLang === "en" ? LUCK_EN : LUCK;
     var wishEl = document.getElementById("wishText");
     var luckEl = document.getElementById("luckText");
     var prizeBadge = document.getElementById("prizeBadge");
     var prizeName = document.getElementById("prizeName");
     var prizeSub = document.getElementById("prizeSub");
     var prizeBlock = document.getElementById("zoneBlock1");
-    var prize = PRIZES[ticket.prizeId] || PRIZES.caffe;
+    var prize = getPrizeLocalized(ticket.prizeId);
 
-    if (wishEl) wishEl.textContent = WISHES[ticket.wishIndex] || WISHES[0];
-    if (luckEl) luckEl.textContent = LUCK[ticket.luckIndex] || LUCK[0];
+    if (wishEl) wishEl.textContent = wishList[ticket.wishIndex] || wishList[0];
+    if (luckEl) luckEl.textContent = luckList[ticket.luckIndex] || luckList[0];
     if (prizeBadge) prizeBadge.textContent = prize.badge;
     if (prizeName) prizeName.textContent = prize.icon + " " + prize.label;
     if (prizeSub) prizeSub.textContent = prize.subtitle;
@@ -1843,19 +2041,22 @@
   }
 
   function updateProgress() {
+    var d = I18N[currentLang] || I18N.it;
     var count = 0;
     for (var i = 0; i < 3; i++) if (ticket.revealed[i]) count++;
     var badge = document.getElementById("progressBadge");
     if (badge) {
-      badge.textContent = count === 3 ? "✨ Tutte scoperte" : count + " / 3 scoperte";
+      badge.textContent = count === 3 ? d.progressAll : d.progressFmt.replace("{n}", String(count));
     }
   }
 
   function updateClaimCard() {
+    var d = I18N[currentLang] || I18N.it;
     var card = document.getElementById("claimCard");
     var preview = document.getElementById("claimPreview");
     var waBtn = document.getElementById("waShareBtn");
-    var prize = PRIZES[ticket.prizeId] || PRIZES.caffe;
+    var copyLabel = document.getElementById("copyBtnLabel");
+    var prize = getPrizeLocalized(ticket.prizeId);
     if (!card) return;
     card.classList.toggle("is-rare", prize.rare);
     card.classList.toggle("is-visible", Boolean(ticket.revealed[1]));
@@ -1863,13 +2064,16 @@
     if (waBtn) {
       waBtn.href = "https://wa.me/?text=" + encodeURIComponent(prize.message);
     }
+    if (copyLabel && !copyLabel.parentNode.classList.contains("is-done")) {
+      copyLabel.textContent = d.copyResult;
+    }
   }
 
   function markZoneRevealedUI(idx, celebrate) {
     var block = document.getElementById("zoneBlock" + idx);
     var status = document.getElementById("zoneStatus" + idx);
     if (block) block.classList.add("is-revealed");
-    if (status) status.textContent = "Scoperta ✓";
+    if (status) status.textContent = (I18N[currentLang] || I18N.it).statusRevealed;
     updateProgress();
     if (idx === 1) updateClaimCard();
 
@@ -1953,7 +2157,7 @@
     ctx.font = "700 13px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
-    ctx.fillText("✦  GRATTA QUI  ✦", w / 2, h / 2);
+    ctx.fillText((I18N[currentLang] && I18N[currentLang].foilText) || "✦  GRATTA QUI  ✦", w / 2, h / 2);
   }
 
   function setupScratchCanvas(idx) {
@@ -2226,13 +2430,14 @@
     var copyResLabel = document.getElementById("copyBtnLabel");
     if (copyResBtn) {
       copyResBtn.addEventListener("click", function() {
-        var prize = PRIZES[ticket.prizeId] || PRIZES.caffe;
+        var dC = I18N[currentLang] || I18N.it;
+        var prize = getPrizeLocalized(ticket.prizeId);
         copyText(prize.message, function(ok) {
           copyResBtn.classList.toggle("is-done", ok);
-          if (copyResLabel) copyResLabel.textContent = ok ? "Messaggio copiato!" : "Errore copia";
+          if (copyResLabel) copyResLabel.textContent = ok ? dC.copiedResult : dC.copyError;
           setTimeout(function() {
             copyResBtn.classList.remove("is-done");
-            if (copyResLabel) copyResLabel.textContent = "Copia risultato";
+            if (copyResLabel) copyResLabel.textContent = dC.copyResult;
           }, 2400);
         });
       });
@@ -2251,6 +2456,23 @@
       }, 150);
     });
 
+    var langButtons = document.querySelectorAll(".lang-btn");
+    for (var lb = 0; lb < langButtons.length; lb++) {
+      (function(btn) {
+        btn.addEventListener("click", function() {
+          var nextLang = btn.getAttribute("data-lang");
+          if (nextLang !== "it" && nextLang !== "en") return;
+          currentLang = nextLang;
+          try { localStorage.setItem(LANG_STORAGE_KEY, currentLang); } catch (e) {}
+          renderTicket();
+          for (var z = 0; z < scratchControllers.length; z++) {
+            if (scratchControllers[z] && scratchControllers[z].redraw) {
+              scratchControllers[z].redraw();
+            }
+          }
+        });
+      })(langButtons[lb]);
+    }
     initCreatorPanel();
   }
 
