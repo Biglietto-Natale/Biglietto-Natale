@@ -178,17 +178,30 @@
     color: transparent;
     text-shadow: 0 2px 24px rgba(212, 175, 55, 0.22);
   }
-  .sender-line {
-    margin: 7px 0 0;
-    font-size: 12.5px;
-    color: var(--gold-light);
-    letter-spacing: 0.04em;
-    font-weight: 500;
+  .sender-badge {
+    margin: 10px auto 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 18px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, rgba(212, 175, 55, 0.24) 0%, rgba(158, 42, 43, 0.26) 100%);
+    border: 1.5px solid rgba(255, 224, 130, 0.78);
+    box-shadow: 0 6px 22px rgba(212, 175, 55, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    font-size: 14.5px;
+    color: var(--cream);
+    letter-spacing: 0.03em;
   }
-  .sender-line strong {
-    color: var(--gold-bright);
+  .sender-badge strong {
     font-family: var(--font-serif);
+    font-size: 16.5px;
     font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    background: linear-gradient(135deg, #fff8dc 0%, #f7d36b 55%, #d4af37 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
   }
 
   .recipient-pill {
@@ -726,10 +739,13 @@
 
 <main class="page">
   <div class="wrap">
+    <div style="width:100%;padding:8px 12px;border-radius:12px;background:rgba(245,166,35,0.16);border:1px solid rgba(255,224,130,0.65);color:#fff3c4;font-size:11.5px;text-align:center;letter-spacing:0.04em;">
+      🧪 <strong>FILE DI TEST</strong> · Mittente: <strong>NICOLAS</strong> · <a href="?crea=1" style="color:#ffe299;text-decoration:underline;">Apri pannello ?crea=1</a>
+    </div>
     <header class="hero">
       <div class="eyebrow">Edizione Speciale 2026</div>
       <h1>Gratta &amp; Vinci di Natale</h1>
-      <p class="sender-line">Un augurio di Natale da <strong>Nicolas</strong></p>
+      <div class="sender-badge"><span>🎄</span><span>Un augurio di Natale da <strong>Nicolas</strong></span></div>
       <div class="recipient-pill"><span>✨</span> <span id="recipientText">Un pensiero <strong>per te</strong></span></div>
       <p class="hero-sub">Strofina le 3 aree dorate per scoprire l’augurio, il tuo regalo bonus e il portafortuna per il 2027.</p>
     </header>
@@ -739,7 +755,7 @@
       <span class="notch notch-right" aria-hidden="true"></span>
 
       <div class="ticket-head">
-        <span class="ticket-brand">🎄 Da Nicolas · 2026</span>
+        <span class="ticket-brand" style="font-size:12px;color:#fff3c4;">🎄 Da NICOLAS · 2026</span>
         <span class="progress-badge" id="progressBadge">0 / 3 scoperte</span>
       </div>
 
@@ -791,11 +807,15 @@
           <button type="button" class="tap-reveal-btn" data-reveal="2">Tocca per scoprire</button>
         </div>
       </div>
+      <div style="position:relative;z-index:2;margin-top:14px;padding-top:10px;border-top:1px solid rgba(212,175,55,0.2);text-align:center;font-family:var(--font-serif);font-size:13px;letter-spacing:0.06em;color:var(--gold-light);">
+        Firmato con affetto: <strong style="color:var(--gold-bright);font-size:14px;">NICOLAS</strong>
+      </div>
     </section>
 
     <!-- Card finale: compare appena viene scoperta la zona premio -->
     <section class="claim-card" id="claimCard" aria-live="polite">
       <h2 class="claim-title">Ora ricordami il premio che hai vinto!</h2>
+      <div style="font-size:12px;color:var(--gold-light);margin-top:-6px;">Destinatario: <strong>Nicolas</strong></div>
       <p class="claim-preview" id="claimPreview"></p>
       <div class="claim-actions">
         <a class="btn btn-wa" id="waShareBtn" href="#" target="_blank" rel="noopener noreferrer">
