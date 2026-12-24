@@ -1,0 +1,2231 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#061711">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Gratta e Vinci di Natale 2026</title>
+<style>
+  :root {
+    --pine-950: #04100c;
+    --pine-900: #061711;
+    --pine-850: #0a231a;
+    --pine-800: #0f3326;
+    --pine-700: #174937;
+    --gold-deep: #9c7418;
+    --gold-main: #d4af37;
+    --gold-light: #f4df8f;
+    --gold-bright: #fff3c4;
+    --cream: #fcf7eb;
+    --cream-soft: rgba(252, 247, 235, 0.78);
+    --amber: #f5a623;
+    --amber-glow: rgba(245, 166, 35, 0.42);
+    --berry: #9e2a2b;
+    --berry-light: #d64933;
+    --shadow-card: 0 24px 60px rgba(0, 0, 0, 0.58), 0 0 0 1px rgba(212, 175, 55, 0.35);
+    --font-serif: Georgia, "Times New Roman", "Palatino Linotype", serif;
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    background:
+      radial-gradient(circle at 20% 10%, rgba(212, 175, 55, 0.14) 0%, transparent 42%),
+      radial-gradient(circle at 82% 85%, rgba(23, 73, 55, 0.48) 0%, transparent 48%),
+      radial-gradient(circle at 50% 45%, #0c2b20 0%, #061711 58%, #040f0b 100%);
+    color: var(--cream);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Sfondo fiocchi di neve & canvas effetti */
+  #snowCanvas,
+  #fxCanvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+  #snowCanvas { z-index: 1; }
+  #fxCanvas { z-index: 50; }
+
+  /* Pulsante musica (pillola discreta con equalizzatore) in alto a destra */
+  .music-pill {
+    position: fixed;
+    top: max(12px, env(safe-area-inset-top));
+    right: max(12px, env(safe-area-inset-right));
+    z-index: 60;
+    height: 36px;
+    padding: 0 13px 0 11px;
+    border-radius: 999px;
+    background: rgba(6, 23, 17, 0.82);
+    border: 1px solid rgba(212, 175, 55, 0.52);
+    color: var(--gold-light);
+    font-family: var(--font-sans);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.36);
+    transition: transform 0.15s ease, border-color 0.2s ease, opacity 0.2s ease;
+    user-select: none;
+    touch-action: manipulation;
+  }
+  .music-pill:hover { border-color: var(--gold-bright); }
+  .music-pill:active { transform: scale(0.95); }
+  .music-pill.is-muted { opacity: 0.78; }
+
+  .eq-bars {
+    display: inline-flex;
+    align-items: flex-end;
+    gap: 2px;
+    height: 11px;
+    width: 11px;
+  }
+  .eq-bars span {
+    display: block;
+    width: 2px;
+    height: 3px;
+    border-radius: 2px;
+    background: var(--gold-light);
+    transition: height 0.2s ease;
+  }
+  .music-pill.is-playing .eq-bars span:nth-child(1) {
+    animation: eqBounce 0.8s ease-in-out infinite;
+  }
+  .music-pill.is-playing .eq-bars span:nth-child(2) {
+    animation: eqBounce 0.65s ease-in-out 0.15s infinite;
+  }
+  .music-pill.is-playing .eq-bars span:nth-child(3) {
+    animation: eqBounce 0.9s ease-in-out 0.3s infinite;
+  }
+  @keyframes eqBounce {
+    0%, 100% { height: 3px; }
+    50% { height: 11px; }
+  }
+
+  /* Layout principale */
+  .page {
+    position: relative;
+    z-index: 10;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: max(60px, calc(env(safe-area-inset-top) + 48px)) 16px max(34px, calc(env(safe-area-inset-bottom) + 20px));
+  }
+
+  .wrap {
+    width: 100%;
+    max-width: 440px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+
+  /* Intestazione natalizia */
+  .hero {
+    text-align: center;
+    padding: 0 6px;
+  }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .eyebrow::before,
+  .eyebrow::after {
+    content: "";
+    width: 18px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold-main), transparent);
+  }
+  .hero h1 {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: clamp(27px, 7vw, 34px);
+    font-weight: 700;
+    line-height: 1.12;
+    background: linear-gradient(135deg, #fff5cc 0%, #e6c660 46%, #c69a26 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: 0 2px 24px rgba(212, 175, 55, 0.22);
+  }
+  .recipient-pill {
+    margin-top: 10px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 14px;
+    border-radius: 999px;
+    background: rgba(212, 175, 55, 0.12);
+    border: 1px solid rgba(212, 175, 55, 0.34);
+    font-size: 13px;
+    color: var(--cream);
+  }
+  .recipient-pill strong {
+    color: var(--gold-bright);
+    font-family: var(--font-serif);
+    font-weight: 700;
+  }
+  .hero-sub {
+    margin: 10px 0 0;
+    font-size: 13.5px;
+    line-height: 1.45;
+    color: var(--cream-soft);
+  }
+
+  /* Biglietto con tacche laterali */
+  .ticket {
+    position: relative;
+    width: 100%;
+    background:
+      linear-gradient(165deg, rgba(16, 54, 40, 0.96) 0%, rgba(9, 34, 25, 0.98) 55%, rgba(6, 23, 17, 0.99) 100%);
+    border-radius: 24px;
+    padding: 20px 18px 22px;
+    box-shadow: var(--shadow-card);
+    border: 1.5px solid rgba(212, 175, 55, 0.56);
+    overflow: hidden;
+  }
+  .ticket::before {
+    content: "";
+    position: absolute;
+    inset: 8px;
+    border-radius: 17px;
+    border: 1px dashed rgba(212, 175, 55, 0.32);
+    pointer-events: none;
+  }
+  .ticket::after {
+    content: "";
+    position: absolute;
+    top: -40%;
+    left: -30%;
+    width: 160%;
+    height: 75%;
+    background: radial-gradient(ellipse at center, rgba(244, 223, 143, 0.08) 0%, transparent 65%);
+    pointer-events: none;
+  }
+
+  /* Tacche stile biglietto fortunato */
+  .notch {
+    position: absolute;
+    top: 50%;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #061711;
+    border: 1.5px solid rgba(212, 175, 55, 0.48);
+    transform: translateY(-50%);
+    z-index: 4;
+    pointer-events: none;
+  }
+  .notch-left { left: -13px; }
+  .notch-right { right: -13px; }
+
+  .ticket-head {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 4px 12px;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+    margin-bottom: 14px;
+  }
+  .ticket-brand {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+  }
+  .progress-badge {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--gold-bright);
+    background: rgba(212, 175, 55, 0.14);
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    padding: 3px 9px;
+    border-radius: 999px;
+  }
+
+  /* Singola zona grattabile */
+  .zones {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .zone-block {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .zone-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 3px;
+  }
+  .zone-title {
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .zone-status {
+    font-size: 11px;
+    color: rgba(252, 247, 235, 0.56);
+    font-weight: 500;
+  }
+  .zone-block.is-revealed .zone-status {
+    color: #9ae6b4;
+    font-weight: 600;
+  }
+
+  .scratch-frame {
+    position: relative;
+    width: 100%;
+    min-height: 102px;
+    border-radius: 15px;
+    overflow: hidden;
+    border: 1.5px solid rgba(212, 175, 55, 0.48);
+    background: linear-gradient(145deg, #0e3024 0%, #092118 100%);
+    box-shadow: inset 0 2px 12px rgba(0, 0, 0, 0.45);
+    transition: border-color 0.35s ease, box-shadow 0.35s ease, transform 0.25s ease;
+  }
+  .scratch-frame.is-prize {
+    min-height: 112px;
+  }
+  .zone-block.is-revealed .scratch-frame {
+    border-color: rgba(212, 175, 55, 0.8);
+  }
+  .zone-block.is-rare.is-revealed .scratch-frame {
+    background: linear-gradient(145deg, #3c2605 0%, #241604 52%, #190f03 100%);
+    border-color: #f7c957;
+    box-shadow:
+      inset 0 0 28px rgba(245, 166, 35, 0.24),
+      0 0 26px var(--amber-glow);
+    animation: rarePulse 2.8s ease-in-out infinite;
+  }
+  @keyframes rarePulse {
+    0%, 100% { box-shadow: inset 0 0 24px rgba(245, 166, 35, 0.2), 0 0 18px rgba(245, 166, 35, 0.34); }
+    50% { box-shadow: inset 0 0 34px rgba(245, 166, 35, 0.35), 0 0 32px rgba(245, 166, 35, 0.56); }
+  }
+
+  .zone-content {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    min-height: inherit;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 15px 16px;
+  }
+  .zone-text {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: 15px;
+    line-height: 1.44;
+    color: var(--cream);
+  }
+  .zone-text.luck {
+    font-style: italic;
+    color: #fff6dc;
+  }
+
+  .prize-pill {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-bottom: 6px;
+    background: rgba(212, 175, 55, 0.18);
+    color: var(--gold-light);
+    border: 1px solid rgba(212, 175, 55, 0.42);
+  }
+  .is-rare .prize-pill {
+    background: linear-gradient(90deg, rgba(245, 166, 35, 0.3), rgba(255, 224, 130, 0.35));
+    color: #ffe89e;
+    border-color: rgba(255, 214, 102, 0.8);
+  }
+  .prize-name {
+    font-family: var(--font-serif);
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--gold-bright);
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .is-rare .prize-name {
+    color: #ffe08a;
+    text-shadow: 0 2px 14px rgba(245, 166, 35, 0.42);
+  }
+  .prize-sub {
+    margin: 5px 0 0;
+    font-size: 12.5px;
+    color: var(--cream-soft);
+  }
+
+  .scratch-canvas {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    width: 100%;
+    height: 100%;
+    display: block;
+    cursor: grab;
+    touch-action: none;
+    transition: opacity 0.42s ease;
+  }
+  .scratch-canvas:active { cursor: grabbing; }
+  .zone-block.is-revealed .scratch-canvas {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* Accessibilità: micro-pulsante "Tocca per scoprire" */
+  .tap-reveal-btn {
+    align-self: flex-end;
+    background: transparent;
+    border: none;
+    padding: 2px 4px;
+    margin: 0;
+    font-family: var(--font-sans);
+    font-size: 11px;
+    font-weight: 600;
+    color: rgba(244, 223, 143, 0.72);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    cursor: pointer;
+    transition: color 0.15s ease, opacity 0.2s ease;
+  }
+  .tap-reveal-btn:hover { color: var(--gold-bright); }
+  .zone-block.is-revealed .tap-reveal-btn {
+    display: none;
+  }
+
+  /* Card finale premio scoperto */
+  .claim-card {
+    width: 100%;
+    display: none;
+    flex-direction: column;
+    gap: 12px;
+    padding: 18px 17px;
+    border-radius: 20px;
+    background: linear-gradient(155deg, rgba(16, 54, 40, 0.96) 0%, rgba(8, 28, 20, 0.98) 100%);
+    border: 1.5px solid rgba(212, 175, 55, 0.65);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.46), 0 0 28px rgba(212, 175, 55, 0.14);
+    text-align: center;
+    animation: slideUpFade 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  .claim-card.is-visible { display: flex; }
+  .claim-card.is-rare {
+    background: linear-gradient(155deg, rgba(56, 36, 7, 0.96) 0%, rgba(25, 16, 4, 0.98) 100%);
+    border-color: rgba(250, 204, 88, 0.85);
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.52), 0 0 32px rgba(245, 166, 35, 0.28);
+  }
+  @keyframes slideUpFade {
+    from { opacity: 0; transform: translateY(14px) scale(0.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .claim-title {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--gold-bright);
+    line-height: 1.25;
+  }
+  .claim-preview {
+    margin: 0;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: rgba(0, 0, 0, 0.28);
+    border: 1px solid rgba(212, 175, 55, 0.26);
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--cream);
+    font-style: italic;
+  }
+  .claim-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .btn {
+    border: none;
+    border-radius: 13px;
+    padding: 12px 12px;
+    font-family: var(--font-sans);
+    font-size: 13.5px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: transform 0.14s ease, filter 0.18s ease, background-color 0.18s ease;
+    touch-action: manipulation;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn-wa {
+    background: linear-gradient(135deg, #2bd469 0%, #1da851 100%);
+    color: #062111;
+    box-shadow: 0 6px 18px rgba(29, 168, 81, 0.34);
+  }
+  .btn-wa:hover { filter: brightness(1.06); }
+  .btn-copy {
+    background: rgba(212, 175, 55, 0.16);
+    color: var(--gold-bright);
+    border: 1px solid rgba(212, 175, 55, 0.55);
+  }
+  .btn-copy:hover { background: rgba(212, 175, 55, 0.24); }
+  .btn-copy.is-done {
+    background: rgba(72, 187, 120, 0.22);
+    border-color: rgba(110, 231, 183, 0.72);
+    color: #c6f6d5;
+  }
+
+  .lock-note {
+    margin-top: 2px;
+    text-align: center;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(244, 223, 143, 0.55);
+  }
+
+  /* Pannello mittente nascosto (?crea=1) */
+  .creator-panel {
+    display: none;
+    width: 100%;
+    padding: 18px 16px;
+    border-radius: 18px;
+    background: rgba(10, 24, 19, 0.94);
+    border: 1.5px solid rgba(245, 166, 35, 0.65);
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.5);
+    flex-direction: column;
+    gap: 12px;
+  }
+  .creator-panel.is-open { display: flex; }
+  .creator-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .creator-title {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--gold-bright);
+  }
+  .version-badge {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: rgba(245, 166, 35, 0.18);
+    border: 1px solid rgba(245, 166, 35, 0.55);
+    color: #ffe299;
+  }
+  .creator-stats {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--cream-soft);
+  }
+  .creator-msg-box {
+    background: rgba(0, 0, 0, 0.28);
+    border: 1px solid rgba(212, 175, 55, 0.22);
+    border-radius: 12px;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 12px;
+    line-height: 1.4;
+    color: var(--cream);
+  }
+  .creator-msg-box strong {
+    color: var(--gold-light);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .creator-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--gold-light);
+    display: block;
+    margin-bottom: 5px;
+  }
+  .creator-input {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(212, 175, 55, 0.45);
+    background: rgba(4, 16, 12, 0.9);
+    color: var(--cream);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    outline: none;
+  }
+  .creator-input:focus { border-color: var(--gold-bright); }
+  .creator-output {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    padding: 9px 10px;
+    border-radius: 9px;
+    background: rgba(0, 0, 0, 0.36);
+    border: 1px solid rgba(212, 175, 55, 0.25);
+    color: var(--gold-light);
+    word-break: break-all;
+  }
+  .creator-btn-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .btn-sm {
+    padding: 9px 10px;
+    font-size: 12.5px;
+    border-radius: 10px;
+  }
+  .btn-preview {
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--cream);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+  }
+  .btn-danger {
+    background: rgba(158, 42, 43, 0.35);
+    color: #ffd5d5;
+    border: 1px solid rgba(214, 73, 51, 0.6);
+  }
+
+  /* Modale conferma reset */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    background: rgba(2, 9, 6, 0.78);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .modal-backdrop.is-open { display: flex; }
+  .modal-box {
+    width: 100%;
+    max-width: 340px;
+    border-radius: 18px;
+    background: #0b241b;
+    border: 1.5px solid rgba(212, 175, 55, 0.55);
+    padding: 20px 18px;
+    box-shadow: 0 22px 60px rgba(0, 0, 0, 0.65);
+    text-align: center;
+  }
+  .modal-box h3 {
+    margin: 0 0 8px;
+    font-family: var(--font-serif);
+    font-size: 19px;
+    color: var(--gold-bright);
+  }
+  .modal-box p {
+    margin: 0 0 16px;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--cream-soft);
+  }
+  .modal-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  @media (max-width: 380px) {
+    .ticket { padding: 17px 14px 19px; }
+    .claim-actions { grid-template-columns: 1fr; }
+    .creator-btn-row { grid-template-columns: 1fr; }
+    .prize-name { font-size: 22px; }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="snowCanvas" aria-hidden="true"></canvas>
+<canvas id="fxCanvas" aria-hidden="true"></canvas>
+
+<button type="button" id="musicPill" class="music-pill is-muted" aria-label="Attiva o disattiva musica natalizia" aria-pressed="false">
+  <span class="eq-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+  <span id="musicLabel">Musica</span>
+</button>
+
+<main class="page">
+  <div class="wrap">
+    <header class="hero">
+      <div class="eyebrow">Edizione Speciale 2026</div>
+      <h1>Gratta &amp; Vinci di Natale</h1>
+      <div class="recipient-pill"><span>✨</span> <span id="recipientText">Un pensiero <strong>per te</strong></span></div>
+      <p class="hero-sub">Strofina le 3 aree dorate per scoprire l’augurio, il tuo regalo bonus e il portafortuna per il 2027.</p>
+    </header>
+
+    <section class="ticket" aria-label="Biglietto Gratta e Vinci di Natale 2026">
+      <span class="notch notch-left" aria-hidden="true"></span>
+      <span class="notch notch-right" aria-hidden="true"></span>
+
+      <div class="ticket-head">
+        <span class="ticket-brand">🎄 Biglietto Unico · 2026</span>
+        <span class="progress-badge" id="progressBadge">0 / 3 scoperte</span>
+      </div>
+
+      <div class="zones">
+        <!-- Zona 1: Augurio di Natale -->
+        <div class="zone-block" id="zoneBlock0">
+          <div class="zone-head">
+            <span class="zone-title">✨ Augurio di Natale</span>
+            <span class="zone-status" id="zoneStatus0">Da grattare</span>
+          </div>
+          <div class="scratch-frame">
+            <div class="zone-content">
+              <p class="zone-text" id="wishText"></p>
+            </div>
+            <canvas class="scratch-canvas" id="scratchCanvas0" aria-label="Area grattabile Augurio di Natale"></canvas>
+          </div>
+          <button type="button" class="tap-reveal-btn" data-reveal="0">Tocca per scoprire</button>
+        </div>
+
+        <!-- Zona 2: Regalo Bonus -->
+        <div class="zone-block" id="zoneBlock1">
+          <div class="zone-head">
+            <span class="zone-title">🎁 Il tuo Regalo Bonus</span>
+            <span class="zone-status" id="zoneStatus1">Da grattare</span>
+          </div>
+          <div class="scratch-frame is-prize">
+            <div class="zone-content">
+              <span class="prize-pill" id="prizeBadge">REGALO BONUS</span>
+              <p class="prize-name" id="prizeName"></p>
+              <p class="prize-sub" id="prizeSub"></p>
+            </div>
+            <canvas class="scratch-canvas" id="scratchCanvas1" aria-label="Area grattabile Il tuo Regalo Bonus"></canvas>
+          </div>
+          <button type="button" class="tap-reveal-btn" data-reveal="1">Tocca per scoprire</button>
+        </div>
+
+        <!-- Zona 3: Portafortuna 2027 -->
+        <div class="zone-block" id="zoneBlock2">
+          <div class="zone-head">
+            <span class="zone-title">🍀 Portafortuna 2027</span>
+            <span class="zone-status" id="zoneStatus2">Da grattare</span>
+          </div>
+          <div class="scratch-frame">
+            <div class="zone-content">
+              <p class="zone-text luck" id="luckText"></p>
+            </div>
+            <canvas class="scratch-canvas" id="scratchCanvas2" aria-label="Area grattabile Portafortuna 2027"></canvas>
+          </div>
+          <button type="button" class="tap-reveal-btn" data-reveal="2">Tocca per scoprire</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Card finale: compare appena viene scoperta la zona premio -->
+    <section class="claim-card" id="claimCard" aria-live="polite">
+      <h2 class="claim-title">Ora ricordami il premio che hai vinto!</h2>
+      <p class="claim-preview" id="claimPreview"></p>
+      <div class="claim-actions">
+        <a class="btn btn-wa" id="waShareBtn" href="#" target="_blank" rel="noopener noreferrer">
+          <span>💬</span><span>Invia su WhatsApp</span>
+        </a>
+        <button type="button" class="btn btn-copy" id="copyResultBtn">
+          <span>📋</span><span id="copyBtnLabel">Copia risultato</span>
+        </button>
+      </div>
+    </section>
+
+    <div class="lock-note" id="lockNote">🔒 Biglietto unico salvato · Nessuna nuova estrazione</div>
+
+    <!-- Pannello mittente nascosto (?crea=1) -->
+    <section class="creator-panel" id="creatorPanel" aria-label="Pannello mittente">
+      <div class="creator-top">
+        <h2 class="creator-title">🛠️ Pannello mittente</h2>
+        <span class="version-badge">Versione 2.6</span>
+      </div>
+      <p class="creator-stats">
+        Catalogo attivo: <strong>25 auguri</strong> · <strong>2 regali</strong> (90% Caffè offerto / 10% Aperitivo offerto) · <strong>25 portafortuna 2027</strong>.
+        I link con <code>?nome=</code> bloccano sempre lo stesso premio per quella persona anche in incognito o su altri telefoni.
+      </p>
+      <div class="creator-msg-box">
+        <div><strong>Caffè (90%):</strong> <span id="previewMsgCaffe"></span></div>
+        <div><strong>Aperitivo (10%):</strong> <span id="previewMsgAperitivo"></span></div>
+      </div>
+      <div>
+        <label class="creator-label" for="creatorNameInput">Nome destinatario (opzionale per link personalizzato)</label>
+        <input class="creator-input" type="text" id="creatorNameInput" maxlength="40" placeholder="Es. Marco o Zia Lucia">
+      </div>
+      <div class="creator-output" id="creatorLinkOutput"></div>
+      <div class="creator-btn-row">
+        <button type="button" class="btn btn-copy btn-sm" id="copyLinkBtn">📋 Copia link</button>
+        <a class="btn btn-wa btn-sm" id="sendLinkWaBtn" href="#" target="_blank" rel="noopener noreferrer">💬 Invia su WhatsApp</a>
+        <button type="button" class="btn btn-preview btn-sm" id="previewLinkBtn">👁️ Apri anteprima</button>
+        <button type="button" class="btn btn-danger btn-sm" id="openResetModalBtn">↺ Reset prova locale</button>
+      </div>
+    </section>
+  </div>
+</main>
+
+<!-- Modale conferma reset locale (solo ?crea=1) -->
+<div class="modal-backdrop" id="resetModal" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle">
+  <div class="modal-box">
+    <h3 id="resetModalTitle">Azzerare il biglietto locale?</h3>
+    <p>Questo cancella solo la tua copia salvata su questo dispositivo (tutti i 5 livelli di memoria) per fare una nuova prova.</p>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-preview btn-sm" id="cancelResetBtn">Annulla</button>
+      <button type="button" class="btn btn-danger btn-sm" id="confirmResetBtn">Sì, azzera</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  "use strict";
+
+  /* -------------------------------------------------------------
+     CONFIGURAZIONE & COSTANTI BLOCCATE (compatibilità v2.3 → v2.6)
+  ------------------------------------------------------------- */
+  var APP_VERSION = "2.6";
+  var STORAGE_KEY = "natale2026_ticket_v2_3";
+  var LEGACY_KEYS = ["natale2026_ticket_v2_2"];
+  var COOKIE_NAME = "natale2026_tkt_v23";
+  var WIN_NAME_PREFIX = "NATALE2026_V23:";
+  var IDB_NAME = "natale2026_store";
+  var IDB_STORE = "tickets";
+  var IDB_KEY = "ticket_v2_3";
+  var SIG_SALT = "Natale2026::GrattaVinci::v2.3::Lock";
+  var REVEAL_THRESHOLD = 0.48;
+
+  var WISHES = [
+    "Che questo Natale ti porti la serenità delle cose semplici, risate vere e il calore di chi ti vuole bene.",
+    "Ti auguro giorni lenti, tavole piene di affetto e la leggerezza di sentirti esattamente dove vorresti essere.",
+    "Che le luci di queste feste illuminino ciò che hai costruito e facciano spazio a nuove bellissime sorprese.",
+    "Un Natale sereno, fatto di abbracci lunghi, chiacchiere senza orologio e momenti da ricordare tutto l’anno.",
+    "Ti auguro pace quando serve, entusiasmo quando conta e un pizzico di magia anche nei giorni normali.",
+    "Che il profumo di queste feste ti regali calma, sorrisi sinceri e tanta buona compagnia.",
+    "Buon Natale: che i pensieri pesanti restino fuori dalla porta e dentro ci siano solo calore e spensieratezza.",
+    "Ti auguro un Natale luminoso come le vetrine accese e morbido come una coperta sul divano.",
+    "Che ogni brindisi di queste feste sia un grazie per ciò che è stato e un sorriso per ciò che verrà.",
+    "Ti auguro di goderti ogni istante senza fretta, tra piccole gioie, buon cibo e persone che ti fanno stare bene.",
+    "Che questo Natale ti restituisca tutta l’energia bella che hai saputo regalare agli altri quest’anno.",
+    "Buon Natale di cuore: che ti senta sempre circondato dall’affetto giusto, anche da lontano.",
+    "Ti auguro una festa leggera, sincera e senza troppe regole: solo allegria, riposo e qualche dolce in più.",
+    "Che sotto l’albero non manchino la salute, la calma nel cuore e la voglia di sorridere spesso.",
+    "Un grande augurio per giornate serene, risate contagiose e sogni che iniziano a prendere forma.",
+    "Che la magia del Natale ti accompagni ben oltre dicembre, nei gesti piccoli di ogni giorno.",
+    "Ti auguro un Natale autentico, caldo e pieno di quelle persone che rendono tutto più facile.",
+    "Che queste feste siano una pausa dolce, fatta di sogni tranquilli, brindisi allegri e zero pensieri.",
+    "Buon Natale: ti auguro incontri che scaldeno il cuore, notizie belle e tanto tempo di qualità.",
+    "Che la neve dei sogni e la luce delle candele ti portino un Natale davvero speciale e indimenticabile.",
+    "Ti auguro di chiudere il 2026 con il sorriso e di aprire un capitolo pieno di cose che ti somigliano.",
+    "Che in casa tua non manchino mai un caffè caldo, una battuta pronta e un motivo per brindare insieme.",
+    "Buon Natale: meno corse, più abbracci, e tutto il tempo del mondo per le cose che ami davvero.",
+    "Ti auguro giorni preziosi da condividere, ricordi nuovi da custodire e un cuore leggero e felice.",
+    "Che questo Natale sia l’inizio di un periodo sereno, generoso e ricco di piccole grandi soddisfazioni."
+  ];
+
+  var PRIZES = {
+    caffe: {
+      id: "caffe",
+      weight: 90,
+      rare: false,
+      badge: "REGALO BONUS",
+      label: "Caffè offerto",
+      icon: "☕",
+      subtitle: "Alla prima occasione in cui ci vediamo!",
+      message: "Ehi! Ho appena grattato il biglietto di Natale 2026… ora mi devi un caffè! ☕😉🎄"
+    },
+    aperitivo: {
+      id: "aperitivo",
+      weight: 10,
+      rare: true,
+      badge: "COLPACCIO NATALIZIO",
+      label: "Aperitivo offerto",
+      icon: "🥂",
+      subtitle: "Premio raro! Alla prima occasione in cui ci vediamo!",
+      message: "Ehi! Ho appena grattato il biglietto di Natale 2026… colpaccio, ora mi devi un aperitivo! 🥂🥳🎄✨"
+    }
+  };
+
+  var LUCK = [
+    "Nel 2027 troverai una soluzione semplice a una questione che ti sembrava complicata.",
+    "Un incontro inaspettato porterà una ventata di idee nuove e buon umore.",
+    "Avrai il coraggio di dire un sì che rimandavi da tempo — e sarà la scelta giusta.",
+    "Una piccola abitudine quotidiana ti regalerà una grande soddisfazione entro primavera.",
+    "Il 2027 ti riserva almeno un viaggio o una gita che ricorderai con un sorriso per anni.",
+    "Le tue parole arriveranno nel momento esatto in cui qualcuno aveva bisogno di sentirle.",
+    "La fortuna più bella busserà piano: tieni d’occhio le occasioni tranquille.",
+    "Un progetto messo nel cassetto tornerà sul tavolo con la luce giusta.",
+    "Nel 2027 imparerai a lasciar andare ciò che pesa e a fare spazio a ciò che brilla.",
+    "Riceverai una notizia bella in una giornata che pensavi del tutto normale.",
+    "Il tuo intuito ti guiderà lontano dagli ostacoli e dritto verso una bella novità.",
+    "Troverai più tempo per te senza dover rinunciare a chi ami.",
+    "Una risata improvvisa scioglierà una tensione e aprirà una bella collaborazione.",
+    "L’estate del 2027 porterà un tramonto speciale e una promessa mantenuta.",
+    "Sapranno riconoscere il tuo impegno anche quando pensavi passasse inosservato.",
+    "Avrai la leggerezza di ridere di un piccolo imprevisto e trasformarlo in un bel racconto.",
+    "Una porta che sembrava socchiusa si aprirà con meno fatica del previsto.",
+    "Il 2027 sarà generoso di tavolate allegre, brindisi sinceri e nuove complicità.",
+    "Farai un passo fuori dalla solita strada e scoprirai un panorama che ti piacerà moltissimo.",
+    "Qualcuno a cui tieni ti sorprenderà con un gesto semplice ma indimenticabile.",
+    "La costanza che hai messo in questi mesi darà frutti concreti e meritati.",
+    "Avrai sempre la canzone giusta nelle cuffie e un posto dove sentirti a casa.",
+    "Una piccola fortuna arriverà proprio quando smetterai di cercarla e ti godrai il momento.",
+    "Il nuovo anno ti porterà equilibrio: mente lucida, passo sicuro e cuore caldo.",
+    "Nel 2027 ti ritroverai a dire spesso: “Menomale che è andata proprio così!”."
+  ];
+
+  /* -------------------------------------------------------------
+     UTILITÀ HASH, PRNG DETERMINISTICO & VALIDAZIONE
+  ------------------------------------------------------------- */
+  function fnv1a(str) {
+    var h = 2166136261 >>> 0;
+    var s = String(str || "");
+    for (var i = 0; i < s.length; i++) {
+      h ^= s.charCodeAt(i);
+      h = Math.imul(h, 16777619) >>> 0;
+    }
+    return h >>> 0;
+  }
+
+  function mulberry32(seed) {
+    var a = seed >>> 0;
+    return function() {
+      a |= 0;
+      a = (a + 0x6D2B79F5) | 0;
+      var t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function sanitizeName(raw) {
+    if (typeof raw !== "string") return "";
+    return raw.replace(/[\x00-\x1F\x7F<>]/g, "").replace(/\s+/g, " ").trim().slice(0, 40);
+  }
+
+  function getQueryParams() {
+    var res = { nome: "", crea: false };
+    try {
+      var params = new URLSearchParams(window.location.search);
+      var rawName = params.get("nome");
+      if (!rawName) rawName = params.get("n");
+      res.nome = sanitizeName(rawName || "");
+      res.crea = params.get("crea") === "1";
+    } catch (e) {
+      /* fallback manuale */
+      try {
+        var q = window.location.search || "";
+        var m = q.match(/[?&](?:nome|n)=([^&]*)/);
+        if (m && m[1]) res.nome = sanitizeName(decodeURIComponent(m[1].replace(/\+/g, " ")));
+        if (/[?&]crea=1(?:&|$)/.test(q)) res.crea = true;
+      } catch (e2) {}
+    }
+    return res;
+  }
+
+  function computeSignature(ticket) {
+    var payload = [
+      SIG_SALT,
+      String(ticket.wishIndex),
+      String(ticket.prizeId),
+      String(ticket.luckIndex),
+      String(ticket.name || ""),
+      String(ticket.createdAt || 0)
+    ].join("|");
+    return ("00000000" + fnv1a(payload).toString(16)).slice(-8);
+  }
+
+  function normalizeTicket(obj, requireSig) {
+    if (!obj || typeof obj !== "object") return null;
+    var w = parseInt(obj.wishIndex, 10);
+    var l = parseInt(obj.luckIndex, 10);
+    if (isNaN(w) || isNaN(l)) return null;
+    w = ((w % WISHES.length) + WISHES.length) % WISHES.length;
+    l = ((l % LUCK.length) + LUCK.length) % LUCK.length;
+    var prizeId = obj.prizeId === "aperitivo" ? "aperitivo" : (obj.prizeId === "caffe" ? "caffe" : null);
+    if (!prizeId) return null;
+    var name = sanitizeName(obj.name || "");
+    var createdAt = typeof obj.createdAt === "number" && isFinite(obj.createdAt) ? Math.floor(obj.createdAt) : 0;
+    var rev = [false, false, false];
+    if (Array.isArray(obj.revealed)) {
+      rev = [Boolean(obj.revealed[0]), Boolean(obj.revealed[1]), Boolean(obj.revealed[2])];
+    }
+    var candidate = {
+      version: APP_VERSION,
+      wishIndex: w,
+      prizeId: prizeId,
+      luckIndex: l,
+      name: name,
+      createdAt: createdAt,
+      revealed: rev,
+      sig: typeof obj.sig === "string" ? obj.sig : ""
+    };
+    if (requireSig) {
+      if (!candidate.sig || candidate.sig !== computeSignature(candidate)) return null;
+    } else {
+      candidate.sig = computeSignature(candidate);
+    }
+    return candidate;
+  }
+
+  function generateTicket(recipientName) {
+    var cleanName = sanitizeName(recipientName || "");
+    var rng;
+    if (cleanName) {
+      var seed = fnv1a("Natale2026::Name::" + cleanName.toLowerCase());
+      rng = mulberry32(seed);
+    } else {
+      var rVal = Math.floor(Math.random() * 4294967296) >>> 0;
+      try {
+        if (window.crypto && window.crypto.getRandomValues) {
+          var buf = new Uint32Array(1);
+          window.crypto.getRandomValues(buf);
+          rVal = buf[0] >>> 0;
+        }
+      } catch (e) {}
+      rng = mulberry32(rVal ^ (Date.now() >>> 0));
+    }
+    var wishIndex = Math.floor(rng() * WISHES.length);
+    var prizeRoll = rng() * 100;
+    var prizeId = prizeRoll < PRIZES.aperitivo.weight ? "aperitivo" : "caffe";
+    var luckIndex = Math.floor(rng() * LUCK.length);
+    var t = {
+      version: APP_VERSION,
+      wishIndex: wishIndex,
+      prizeId: prizeId,
+      luckIndex: luckIndex,
+      name: cleanName,
+      createdAt: Date.now(),
+      revealed: [false, false, false],
+      sig: ""
+    };
+    t.sig = computeSignature(t);
+    return t;
+  }
+
+  /* -------------------------------------------------------------
+     STORAGE MULTI-LIVELLO (5 livelli + migrazione v2.2 + IDB timeout)
+  ------------------------------------------------------------- */
+  function safeParse(str, requireSig) {
+    if (!str || typeof str !== "string") return null;
+    try {
+      var parsed = JSON.parse(str);
+      return normalizeTicket(parsed, requireSig);
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function readCookie() {
+    try {
+      var all = document.cookie || "";
+      var pairs = all.split(";");
+      var prefix = COOKIE_NAME + "=";
+      for (var i = 0; i < pairs.length; i++) {
+        var c = pairs[i].trim();
+        if (c.indexOf(prefix) === 0) {
+          return decodeURIComponent(c.slice(prefix.length));
+        }
+      }
+    } catch (e) {}
+    return null;
+  }
+
+  function writeCookie(str) {
+    try {
+      var exp = new Date(Date.now() + 400 * 24 * 60 * 60 * 1000).toUTCString();
+      document.cookie = COOKIE_NAME + "=" + encodeURIComponent(str) + "; expires=" + exp + "; path=/; SameSite=Lax";
+    } catch (e) {}
+  }
+
+  function clearCookie() {
+    try {
+      document.cookie = COOKIE_NAME + "=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; SameSite=Lax";
+    } catch (e) {}
+  }
+
+  function readWindowName() {
+    try {
+      var wn = String(window.name || "");
+      if (wn.indexOf(WIN_NAME_PREFIX) === 0) {
+        return wn.slice(WIN_NAME_PREFIX.length);
+      }
+    } catch (e) {}
+    return null;
+  }
+
+  function writeWindowName(str) {
+    try {
+      window.name = WIN_NAME_PREFIX + str;
+    } catch (e) {}
+  }
+
+  function clearWindowName() {
+    try {
+      if (String(window.name || "").indexOf(WIN_NAME_PREFIX) === 0) {
+        window.name = "";
+      }
+    } catch (e) {}
+  }
+
+  function openIDB(onReady) {
+    try {
+      if (!window.indexedDB) { onReady(null); return; }
+      var done = false;
+      var timer = setTimeout(function() {
+        if (!done) { done = true; onReady(null); }
+      }, 180);
+      var req = window.indexedDB.open(IDB_NAME, 1);
+      req.onupgradeneeded = function(e) {
+        try {
+          var db = e.target.result;
+          if (!db.objectStoreNames.contains(IDB_STORE)) {
+            db.createObjectStore(IDB_STORE);
+          }
+        } catch (err) {}
+      };
+      req.onsuccess = function(e) {
+        if (!done) {
+          done = true;
+          clearTimeout(timer);
+          onReady(e.target.result);
+        } else {
+          try { e.target.result.close(); } catch (err) {}
+        }
+      };
+      req.onerror = function() {
+        if (!done) { done = true; clearTimeout(timer); onReady(null); }
+      };
+      req.onblocked = function() {
+        if (!done) { done = true; clearTimeout(timer); onReady(null); }
+      };
+    } catch (e) {
+      onReady(null);
+    }
+  }
+
+  function readIDB(cb) {
+    openIDB(function(db) {
+      if (!db) { cb(null); return; }
+      var done = false;
+      var timer = setTimeout(function() {
+        if (!done) { done = true; try { db.close(); } catch (e) {} cb(null); }
+      }, 180);
+      try {
+        var tx = db.transaction(IDB_STORE, "readonly");
+        var store = tx.objectStore(IDB_STORE);
+        var req = store.get(IDB_KEY);
+        req.onsuccess = function() {
+          if (!done) {
+            done = true;
+            clearTimeout(timer);
+            var val = typeof req.result === "string" ? req.result : null;
+            try { db.close(); } catch (e) {}
+            cb(val);
+          }
+        };
+        req.onerror = function() {
+          if (!done) { done = true; clearTimeout(timer); try { db.close(); } catch (e) {} cb(null); }
+        };
+      } catch (e) {
+        if (!done) { done = true; clearTimeout(timer); try { db.close(); } catch (err) {} cb(null); }
+      }
+    });
+  }
+
+  function writeIDB(str) {
+    openIDB(function(db) {
+      if (!db) return;
+      try {
+        var tx = db.transaction(IDB_STORE, "readwrite");
+        tx.objectStore(IDB_STORE).put(str, IDB_KEY);
+        tx.oncomplete = function() { try { db.close(); } catch (e) {} };
+        tx.onerror = function() { try { db.close(); } catch (e) {} };
+      } catch (e) {
+        try { db.close(); } catch (err) {}
+      }
+    });
+  }
+
+  function clearIDB(cb) {
+    openIDB(function(db) {
+      if (!db) { if (cb) cb(); return; }
+      try {
+        var tx = db.transaction(IDB_STORE, "readwrite");
+        tx.objectStore(IDB_STORE).delete(IDB_KEY);
+        tx.oncomplete = function() { try { db.close(); } catch (e) {} if (cb) cb(); };
+        tx.onerror = function() { try { db.close(); } catch (e) {} if (cb) cb(); };
+      } catch (e) {
+        try { db.close(); } catch (err) {}
+        if (cb) cb();
+      }
+    });
+  }
+
+  function persistAllLayers(ticket) {
+    ticket.sig = computeSignature(ticket);
+    var json = "";
+    try { json = JSON.stringify(ticket); } catch (e) { return; }
+    try { localStorage.setItem(STORAGE_KEY, json); } catch (e) {}
+    try { sessionStorage.setItem(STORAGE_KEY, json); } catch (e) {}
+    writeCookie(json);
+    writeWindowName(json);
+    writeIDB(json);
+  }
+
+  function clearAllLayers(cb) {
+    try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+    try { sessionStorage.removeItem(STORAGE_KEY); } catch (e) {}
+    for (var i = 0; i < LEGACY_KEYS.length; i++) {
+      try { localStorage.removeItem(LEGACY_KEYS[i]); } catch (e) {}
+      try { sessionStorage.removeItem(LEGACY_KEYS[i]); } catch (e) {}
+    }
+    clearCookie();
+    clearWindowName();
+    clearIDB(cb);
+  }
+
+  function loadSyncTicket() {
+    var sources = [];
+    try { sources.push(localStorage.getItem(STORAGE_KEY)); } catch (e) {}
+    try { sources.push(sessionStorage.getItem(STORAGE_KEY)); } catch (e) {}
+    sources.push(readCookie());
+    sources.push(readWindowName());
+    for (var i = 0; i < sources.length; i++) {
+      var t = safeParse(sources[i], true);
+      if (t) return { ticket: t, migrated: false };
+    }
+    /* Migrazione automatica dalla v2.2 (senza firma) */
+    for (var j = 0; j < LEGACY_KEYS.length; j++) {
+      var rawLegacy = null;
+      try { rawLegacy = localStorage.getItem(LEGACY_KEYS[j]); } catch (e) {}
+      if (!rawLegacy) {
+        try { rawLegacy = sessionStorage.getItem(LEGACY_KEYS[j]); } catch (e) {}
+      }
+      var lt = safeParse(rawLegacy, false);
+      if (lt) return { ticket: lt, migrated: true };
+    }
+    return null;
+  }
+
+  /* -------------------------------------------------------------
+     MUSICA NATALIZIA: ChristmasMusicBox (fix definitivo v2.4.2)
+  ------------------------------------------------------------- */
+  var ChristmasMusicBox = (function() {
+    var ctx = null;
+    var wantsPlay = false;
+    var schedulerTimer = null;
+    var nextNoteTime = 0;
+    var noteIdx = 0;
+    var masterGain = null;
+    var pillEl = null;
+    var labelEl = null;
+    var unlocked = false;
+    var unlockHandlerBound = null;
+
+    var NOTE = {
+      D4: 293.66, E4: 329.63, Fs4: 369.99, G4: 392.00, A4: 440.00, B4: 493.88,
+      C5: 523.25, D5: 587.33, E5: 659.25, Fs5: 739.99, G5: 783.99, A5: 880.00,
+      R: 0
+    };
+
+    /* We Wish You a Merry Christmas + Jingle Bells (Sol maggiore, carillon dolce) */
+    var SCORE = [
+      /* We Wish You a Merry Christmas */
+      [NOTE.D4, 0.38], [NOTE.G4, 0.38], [NOTE.G4, 0.2], [NOTE.A4, 0.2], [NOTE.G4, 0.2], [NOTE.Fs4, 0.2],
+      [NOTE.E4, 0.38], [NOTE.E4, 0.38], [NOTE.E4, 0.38],
+      [NOTE.A4, 0.38], [NOTE.A4, 0.2], [NOTE.B4, 0.2], [NOTE.A4, 0.2], [NOTE.G4, 0.2],
+      [NOTE.Fs4, 0.38], [NOTE.D4, 0.38], [NOTE.D4, 0.38],
+      [NOTE.B4, 0.38], [NOTE.B4, 0.2], [NOTE.C5, 0.2], [NOTE.B4, 0.2], [NOTE.A4, 0.2],
+      [NOTE.G4, 0.38], [NOTE.E4, 0.38], [NOTE.D4, 0.2], [NOTE.D4, 0.2],
+      [NOTE.E4, 0.38], [NOTE.A4, 0.38], [NOTE.Fs4, 0.38], [NOTE.G4, 0.72],
+      [NOTE.R, 0.55],
+      /* Jingle Bells (ritornello) */
+      [NOTE.B4, 0.28], [NOTE.B4, 0.28], [NOTE.B4, 0.56],
+      [NOTE.B4, 0.28], [NOTE.B4, 0.28], [NOTE.B4, 0.56],
+      [NOTE.B4, 0.28], [NOTE.D5, 0.28], [NOTE.G4, 0.42], [NOTE.A4, 0.16], [NOTE.B4, 0.78],
+      [NOTE.R, 0.18],
+      [NOTE.C5, 0.28], [NOTE.C5, 0.28], [NOTE.C5, 0.42], [NOTE.C5, 0.16],
+      [NOTE.C5, 0.28], [NOTE.B4, 0.28], [NOTE.B4, 0.28], [NOTE.B4, 0.14], [NOTE.B4, 0.14],
+      [NOTE.B4, 0.28], [NOTE.A4, 0.28], [NOTE.A4, 0.28], [NOTE.B4, 0.28], [NOTE.A4, 0.52], [NOTE.D5, 0.54],
+      [NOTE.R, 0.18],
+      [NOTE.B4, 0.28], [NOTE.B4, 0.28], [NOTE.B4, 0.56],
+      [NOTE.B4, 0.28], [NOTE.B4, 0.28], [NOTE.B4, 0.56],
+      [NOTE.B4, 0.28], [NOTE.D5, 0.28], [NOTE.G4, 0.42], [NOTE.A4, 0.16], [NOTE.B4, 0.78],
+      [NOTE.R, 0.18],
+      [NOTE.C5, 0.28], [NOTE.C5, 0.28], [NOTE.C5, 0.42], [NOTE.C5, 0.16],
+      [NOTE.C5, 0.28], [NOTE.B4, 0.28], [NOTE.B4, 0.28], [NOTE.B4, 0.14], [NOTE.B4, 0.14],
+      [NOTE.D5, 0.28], [NOTE.D5, 0.28], [NOTE.C5, 0.28], [NOTE.A4, 0.28], [NOTE.G4, 0.85],
+      [NOTE.R, 0.9]
+    ];
+
+    function setPlaybackSession() {
+      try {
+        if (navigator && navigator.audioSession && "type" in navigator.audioSession) {
+          navigator.audioSession.type = "playback";
+        }
+      } catch (e) {}
+    }
+
+    function ensureContext() {
+      if (ctx) return ctx;
+      try {
+        setPlaybackSession();
+        var AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return null;
+        ctx = new AudioCtx();
+        masterGain = ctx.createGain();
+        masterGain.gain.value = 0.24;
+        masterGain.connect(ctx.destination);
+        ctx.onstatechange = function() {
+          syncUI();
+          if (ctx && ctx.state === "running" && wantsPlay && !schedulerTimer) {
+            nextNoteTime = ctx.currentTime + 0.05;
+            startScheduler();
+          }
+        };
+        return ctx;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function playSilentUnlockBuffer() {
+      if (!ctx) return;
+      try {
+        var buffer = ctx.createBuffer(1, 1, 22050);
+        var source = ctx.createBufferSource();
+        source.buffer = buffer;
+        source.connect(ctx.destination);
+        if (source.start) source.start(0);
+      } catch (e) {}
+    }
+
+    function isRunning() {
+      return Boolean(ctx && ctx.state === "running");
+    }
+
+    function syncUI() {
+      if (!pillEl) return;
+      var active = Boolean(wantsPlay && isRunning());
+      pillEl.classList.toggle("is-playing", active);
+      pillEl.classList.toggle("is-muted", !active);
+      pillEl.setAttribute("aria-pressed", active ? "true" : "false");
+      if (labelEl) {
+        labelEl.textContent = active ? "Musica" : "Musica off";
+      }
+    }
+
+    function playBell(freq, startTime, duration) {
+      if (!ctx || !masterGain || freq <= 0) return;
+      try {
+        /* Fondamentale morbida (carillon) */
+        var osc1 = ctx.createOscillator();
+        var g1 = ctx.createGain();
+        osc1.type = "sine";
+        osc1.frequency.setValueAtTime(freq, startTime);
+        g1.gain.setValueAtTime(0.0001, startTime);
+        g1.gain.linearRampToValueAtTime(0.26, startTime + 0.01);
+        g1.gain.exponentialRampToValueAtTime(0.0008, startTime + Math.max(0.45, duration * 1.9));
+        osc1.connect(g1);
+        g1.connect(masterGain);
+        osc1.start(startTime);
+        osc1.stop(startTime + Math.max(0.5, duration * 2.0));
+
+        /* Armonica 2x leggera */
+        var osc2 = ctx.createOscillator();
+        var g2 = ctx.createGain();
+        osc2.type = "triangle";
+        osc2.frequency.setValueAtTime(freq * 2, startTime);
+        g2.gain.setValueAtTime(0.0001, startTime);
+        g2.gain.linearRampToValueAtTime(0.06, startTime + 0.006);
+        g2.gain.exponentialRampToValueAtTime(0.0005, startTime + Math.max(0.28, duration * 1.1));
+        osc2.connect(g2);
+        g2.connect(masterGain);
+        osc2.start(startTime);
+        osc2.stop(startTime + Math.max(0.32, duration * 1.2));
+      } catch (e) {}
+    }
+
+    function scheduleTick() {
+      if (!ctx || !wantsPlay || ctx.state !== "running") return;
+      if (nextNoteTime < ctx.currentTime - 0.1) {
+        nextNoteTime = ctx.currentTime + 0.06;
+      }
+      var lookAhead = 0.25;
+      while (nextNoteTime < ctx.currentTime + lookAhead) {
+        var entry = SCORE[noteIdx];
+        var freq = entry[0];
+        var dur = entry[1];
+        if (freq > 0) {
+          playBell(freq, nextNoteTime, dur);
+        }
+        nextNoteTime += dur;
+        noteIdx = (noteIdx + 1) % SCORE.length;
+      }
+    }
+
+    function startScheduler() {
+      stopScheduler();
+      if (!ctx) return;
+      nextNoteTime = ctx.currentTime + 0.06;
+      scheduleTick();
+      schedulerTimer = setInterval(scheduleTick, 60);
+    }
+
+    function stopScheduler() {
+      if (schedulerTimer) {
+        clearInterval(schedulerTimer);
+        schedulerTimer = null;
+      }
+    }
+
+    function detachUnlockListeners() {
+      if (!unlockHandlerBound) return;
+      try {
+        document.removeEventListener("pointerdown", unlockHandlerBound, false);
+        document.removeEventListener("touchstart", unlockHandlerBound, false);
+        document.removeEventListener("click", unlockHandlerBound, false);
+      } catch (e) {}
+      unlockHandlerBound = null;
+    }
+
+    function activatePlayback() {
+      wantsPlay = true;
+      setPlaybackSession();
+      var c = ensureContext();
+      if (!c) { syncUI(); return; }
+      playSilentUnlockBuffer();
+      try {
+        if (c.state === "running") {
+          unlocked = true;
+          detachUnlockListeners();
+          startScheduler();
+          syncUI();
+        } else {
+          var p = c.resume();
+          if (p && typeof p.then === "function") {
+            p.then(function() {
+              if (wantsPlay && c.state === "running") {
+                unlocked = true;
+                detachUnlockListeners();
+                startScheduler();
+              }
+              syncUI();
+            }).catch(function() {
+              syncUI();
+            });
+          } else {
+            syncUI();
+          }
+        }
+      } catch (e) {
+        syncUI();
+      }
+    }
+
+    function pausePlayback() {
+      wantsPlay = false;
+      stopScheduler();
+      try {
+        if (ctx && ctx.state === "running" && ctx.suspend) {
+          var p = ctx.suspend();
+          if (p && typeof p.then === "function") {
+            p.then(syncUI).catch(syncUI);
+          }
+        }
+      } catch (e) {}
+      syncUI();
+    }
+
+    function toggle() {
+      if (wantsPlay && isRunning()) {
+        pausePlayback();
+      } else {
+        activatePlayback();
+      }
+    }
+
+    function playChime(kind) {
+      if (!ctx || !wantsPlay || ctx.state !== "running") return;
+      var t = ctx.currentTime + 0.01;
+      var freqs = kind === "rare"
+        ? [587.33, 739.99, 880.00, 1174.66, 1479.98]
+        : [523.25, 659.25, 783.99, 1046.50];
+      for (var i = 0; i < freqs.length; i++) {
+        playBell(freqs[i], t + i * (kind === "rare" ? 0.075 : 0.06), 0.45);
+      }
+    }
+
+    function init() {
+      pillEl = document.getElementById("musicPill");
+      labelEl = document.getElementById("musicLabel");
+      if (pillEl) {
+        pillEl.addEventListener("click", function(e) {
+          e.stopPropagation();
+          detachUnlockListeners();
+          toggle();
+        });
+      }
+      /* Listener globale primo tocco: ESCLUDE esplicitamente #musicPill per evitare race condition */
+      unlockHandlerBound = function(e) {
+        try {
+          if (e && e.target && e.target.closest && e.target.closest("#musicPill")) return;
+        } catch (err) {}
+        if (unlocked && isRunning()) {
+          detachUnlockListeners();
+          return;
+        }
+        activatePlayback();
+      };
+      try {
+        document.addEventListener("pointerdown", unlockHandlerBound, { passive: true });
+        document.addEventListener("touchstart", unlockHandlerBound, { passive: true });
+        document.addEventListener("click", unlockHandlerBound, { passive: true });
+      } catch (e) {
+        document.addEventListener("click", unlockHandlerBound, false);
+      }
+      document.addEventListener("visibilitychange", function() {
+        if (document.hidden) {
+          stopScheduler();
+          try {
+            if (ctx && ctx.state === "running" && ctx.suspend) ctx.suspend();
+          } catch (e) {}
+          syncUI();
+        } else if (wantsPlay && ctx) {
+          try {
+            var p = ctx.resume();
+            if (p && typeof p.then === "function") {
+              p.then(function() {
+                if (wantsPlay && ctx.state === "running") startScheduler();
+                syncUI();
+              }).catch(syncUI);
+            }
+          } catch (e) {}
+        }
+      });
+      syncUI();
+    }
+
+    return {
+      init: init,
+      toggle: toggle,
+      playChime: playChime
+    };
+  })();
+
+  /* -------------------------------------------------------------
+     NEVE SULLO SFONDO & EFFETTI SCINTILLE / CORIANDOLI
+  ------------------------------------------------------------- */
+  var snowCanvas = document.getElementById("snowCanvas");
+  var fxCanvas = document.getElementById("fxCanvas");
+  var snowCtx = null;
+  var fxCtx = null;
+  try { snowCtx = snowCanvas.getContext("2d"); } catch (e) {}
+  try { fxCtx = fxCanvas.getContext("2d"); } catch (e) {}
+
+  var flakes = [];
+  var particles = [];
+  var fxRunning = false;
+
+  function resizeBgCanvases() {
+    var w = window.innerWidth || 360;
+    var h = window.innerHeight || 640;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    if (snowCanvas && snowCtx) {
+      snowCanvas.width = w * dpr;
+      snowCanvas.height = h * dpr;
+      snowCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    if (fxCanvas && fxCtx) {
+      fxCanvas.width = w * dpr;
+      fxCanvas.height = h * dpr;
+      fxCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    if (!flakes.length) {
+      var count = Math.min(48, Math.max(24, Math.floor(w / 10)));
+      for (var i = 0; i < count; i++) {
+        flakes.push({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          r: 1 + Math.random() * 2.2,
+          vy: 0.35 + Math.random() * 0.75,
+          vx: (Math.random() - 0.5) * 0.35,
+          a: 0.25 + Math.random() * 0.5
+        });
+      }
+    }
+  }
+
+  function animateSnow() {
+    if (!snowCtx || document.hidden) {
+      requestAnimationFrame(animateSnow);
+      return;
+    }
+    var w = window.innerWidth || 360;
+    var h = window.innerHeight || 640;
+    snowCtx.clearRect(0, 0, w, h);
+    for (var i = 0; i < flakes.length; i++) {
+      var f = flakes[i];
+      f.y += f.vy;
+      f.x += f.vx + Math.sin(f.y * 0.015) * 0.18;
+      if (f.y > h + 6) { f.y = -6; f.x = Math.random() * w; }
+      if (f.x > w + 6) f.x = -6;
+      if (f.x < -6) f.x = w + 6;
+      snowCtx.beginPath();
+      snowCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      snowCtx.fillStyle = "rgba(255, 248, 224, " + f.a + ")";
+      snowCtx.fill();
+    }
+    requestAnimationFrame(animateSnow);
+  }
+
+  function ensureFxLoop() {
+    if (fxRunning || !fxCtx) return;
+    fxRunning = true;
+    function tick() {
+      var w = window.innerWidth || 360;
+      var h = window.innerHeight || 640;
+      fxCtx.clearRect(0, 0, w, h);
+      for (var i = particles.length - 1; i >= 0; i--) {
+        var p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += p.g;
+        p.vx *= 0.99;
+        p.rot += p.vrot;
+        p.life -= p.decay;
+        if (p.life <= 0) {
+          particles.splice(i, 1);
+          continue;
+        }
+        fxCtx.save();
+        fxCtx.globalAlpha = Math.max(0, p.life);
+        fxCtx.translate(p.x, p.y);
+        fxCtx.rotate(p.rot);
+        fxCtx.fillStyle = p.color;
+        if (p.shape === "rect") {
+          fxCtx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.66);
+        } else {
+          fxCtx.beginPath();
+          fxCtx.arc(0, 0, p.size / 2, 0, Math.PI * 2);
+          fxCtx.fill();
+        }
+        fxCtx.restore();
+      }
+      if (particles.length > 0) {
+        requestAnimationFrame(tick);
+      } else {
+        fxCtx.clearRect(0, 0, w, h);
+        fxRunning = false;
+      }
+    }
+    requestAnimationFrame(tick);
+  }
+
+  function spawnSparkles(x, y, count) {
+    if (!fxCtx || particles.length > 260) return;
+    var colors = ["#fff3c4", "#f4df8f", "#d4af37", "#ffe28a"];
+    for (var i = 0; i < count; i++) {
+      var ang = Math.random() * Math.PI * 2;
+      var spd = 0.6 + Math.random() * 2.1;
+      particles.push({
+        x: x, y: y,
+        vx: Math.cos(ang) * spd,
+        vy: Math.sin(ang) * spd - 0.6,
+        g: 0.08,
+        size: 2 + Math.random() * 3.5,
+        rot: Math.random() * Math.PI,
+        vrot: (Math.random() - 0.5) * 0.2,
+        life: 1,
+        decay: 0.04 + Math.random() * 0.03,
+        color: colors[i % colors.length],
+        shape: "dot"
+      });
+    }
+    ensureFxLoop();
+  }
+
+  function spawnConfetti(x, y, isRare) {
+    if (!fxCtx) return;
+    var colors = isRare
+      ? ["#ffe082", "#f5a623", "#fff5cc", "#d4af37", "#d64933", "#e8c254"]
+      : ["#f4df8f", "#d4af37", "#fff7e0", "#2f855a", "#e6c660"];
+    var total = isRare ? 92 : 48;
+    for (var i = 0; i < total; i++) {
+      var ang = -Math.PI / 2 + (Math.random() - 0.5) * 2.1;
+      var spd = (isRare ? 4.2 : 3.2) + Math.random() * (isRare ? 6.2 : 4.2);
+      particles.push({
+        x: x + (Math.random() - 0.5) * 40,
+        y: y + (Math.random() - 0.5) * 18,
+        vx: Math.cos(ang) * spd,
+        vy: Math.sin(ang) * spd - 1.2,
+        g: 0.16,
+        size: 5 + Math.random() * (isRare ? 7 : 5),
+        rot: Math.random() * Math.PI * 2,
+        vrot: (Math.random() - 0.5) * 0.26,
+        life: 1,
+        decay: 0.009 + Math.random() * 0.008,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        shape: Math.random() > 0.3 ? "rect" : "dot"
+      });
+    }
+    ensureFxLoop();
+  }
+
+  /* -------------------------------------------------------------
+     STATO APPLICAZIONE & RENDER
+  ------------------------------------------------------------- */
+  var params = getQueryParams();
+  var ticket = null;
+  var scratchControllers = [];
+
+  function initOrLoadTicket() {
+    var loaded = loadSyncTicket();
+    if (loaded) {
+      ticket = loaded.ticket;
+      if (loaded.migrated) persistAllLayers(ticket);
+    } else {
+      ticket = generateTicket(params.nome);
+      persistAllLayers(ticket);
+    }
+    /* Verifica asincrona IndexedDB: ripristina ticket bloccato se storage sincroni erano stati svuotati */
+    readIDB(function(raw) {
+      var idbTicket = safeParse(raw, true);
+      if (idbTicket) {
+        var shouldAdopt = false;
+        if (!loaded) {
+          shouldAdopt = true;
+        } else {
+          var idbRevCount = (idbTicket.revealed[0] ? 1 : 0) + (idbTicket.revealed[1] ? 1 : 0) + (idbTicket.revealed[2] ? 1 : 0);
+          var curRevCount = (ticket.revealed[0] ? 1 : 0) + (ticket.revealed[1] ? 1 : 0) + (ticket.revealed[2] ? 1 : 0);
+          if (idbTicket.sig === ticket.sig && idbRevCount > curRevCount) {
+            shouldAdopt = true;
+          }
+        }
+        if (shouldAdopt) {
+          ticket = idbTicket;
+          persistAllLayers(ticket);
+          renderTicket();
+          for (var i = 0; i < 3; i++) {
+            if (ticket.revealed[i]) markZoneRevealedUI(i, false);
+          }
+        }
+      } else {
+        persistAllLayers(ticket);
+      }
+    });
+  }
+
+  function renderTicket() {
+    var recipientEl = document.getElementById("recipientText");
+    var displayName = ticket.name || params.nome;
+    if (recipientEl) {
+      recipientEl.textContent = "";
+      var prefix = document.createTextNode(displayName ? "Per " : "Un pensiero ");
+      var strong = document.createElement("strong");
+      strong.textContent = displayName || "per te";
+      recipientEl.appendChild(prefix);
+      recipientEl.appendChild(strong);
+    }
+
+    var wishEl = document.getElementById("wishText");
+    var luckEl = document.getElementById("luckText");
+    var prizeBadge = document.getElementById("prizeBadge");
+    var prizeName = document.getElementById("prizeName");
+    var prizeSub = document.getElementById("prizeSub");
+    var prizeBlock = document.getElementById("zoneBlock1");
+    var prize = PRIZES[ticket.prizeId] || PRIZES.caffe;
+
+    if (wishEl) wishEl.textContent = WISHES[ticket.wishIndex] || WISHES[0];
+    if (luckEl) luckEl.textContent = LUCK[ticket.luckIndex] || LUCK[0];
+    if (prizeBadge) prizeBadge.textContent = prize.badge;
+    if (prizeName) prizeName.textContent = prize.icon + " " + prize.label;
+    if (prizeSub) prizeSub.textContent = prize.subtitle;
+    if (prizeBlock) prizeBlock.classList.toggle("is-rare", prize.rare);
+
+    updateClaimCard();
+    updateProgress();
+  }
+
+  function updateProgress() {
+    var count = 0;
+    for (var i = 0; i < 3; i++) if (ticket.revealed[i]) count++;
+    var badge = document.getElementById("progressBadge");
+    if (badge) {
+      badge.textContent = count === 3 ? "✨ Tutte scoperte" : count + " / 3 scoperte";
+    }
+  }
+
+  function updateClaimCard() {
+    var card = document.getElementById("claimCard");
+    var preview = document.getElementById("claimPreview");
+    var waBtn = document.getElementById("waShareBtn");
+    var prize = PRIZES[ticket.prizeId] || PRIZES.caffe;
+    if (!card) return;
+    card.classList.toggle("is-rare", prize.rare);
+    card.classList.toggle("is-visible", Boolean(ticket.revealed[1]));
+    if (preview) preview.textContent = "“" + prize.message + "”";
+    if (waBtn) {
+      waBtn.href = "https://wa.me/?text=" + encodeURIComponent(prize.message);
+    }
+  }
+
+  function markZoneRevealedUI(idx, celebrate) {
+    var block = document.getElementById("zoneBlock" + idx);
+    var status = document.getElementById("zoneStatus" + idx);
+    if (block) block.classList.add("is-revealed");
+    if (status) status.textContent = "Scoperta ✓";
+    updateProgress();
+    if (idx === 1) updateClaimCard();
+
+    if (celebrate && block) {
+      var rect = block.getBoundingClientRect();
+      var cx = rect.left + rect.width / 2;
+      var cy = rect.top + rect.height / 2;
+      var prize = PRIZES[ticket.prizeId] || PRIZES.caffe;
+      if (idx === 1) {
+        spawnConfetti(cx, cy, prize.rare);
+        ChristmasMusicBox.playChime(prize.rare ? "rare" : "normal");
+      } else {
+        spawnSparkles(cx, cy, 18);
+        if (ticket.revealed[0] && ticket.revealed[1] && ticket.revealed[2]) {
+          spawnConfetti(cx, cy, prize.rare);
+          ChristmasMusicBox.playChime(prize.rare ? "rare" : "normal");
+        }
+      }
+    }
+  }
+
+  function revealZone(idx, celebrate) {
+    if (ticket.revealed[idx]) return;
+    ticket.revealed[idx] = true;
+    persistAllLayers(ticket);
+    markZoneRevealedUI(idx, celebrate);
+  }
+
+  /* -------------------------------------------------------------
+     CANVAS GRATTABILE (patina oro metallico + riflessi + soglia 48%)
+  ------------------------------------------------------------- */
+  function drawGoldFoil(canvas) {
+    var rect = canvas.parentElement.getBoundingClientRect();
+    var w = Math.max(200, Math.floor(rect.width));
+    var h = Math.max(96, Math.floor(rect.height));
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = w * dpr;
+    canvas.height = h * dpr;
+    var ctx = canvas.getContext("2d");
+    if (!ctx) return;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.globalCompositeOperation = "source-over";
+
+    /* Gradiente oro metallico */
+    var grad = ctx.createLinearGradient(0, 0, w, h);
+    grad.addColorStop(0, "#b8891f");
+    grad.addColorStop(0.24, "#ebd074");
+    grad.addColorStop(0.48, "#fff2bd");
+    grad.addColorStop(0.72, "#d4af37");
+    grad.addColorStop(1, "#9a7114");
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, w, h);
+
+    /* Riflessi diagonali spazzolati */
+    ctx.save();
+    for (var i = -h; i < w + h; i += 22) {
+      ctx.beginPath();
+      ctx.moveTo(i, 0);
+      ctx.lineTo(i - h * 0.6, h);
+      ctx.lineWidth = i % 44 === 0 ? 7 : 2;
+      ctx.strokeStyle = i % 44 === 0 ? "rgba(255, 252, 232, 0.16)" : "rgba(120, 82, 8, 0.08)";
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    /* Micro texture granulosa metallica */
+    for (var n = 0; n < 180; n++) {
+      var sx = Math.random() * w;
+      var sy = Math.random() * h;
+      ctx.fillStyle = n % 2 === 0 ? "rgba(255,255,255,0.22)" : "rgba(110,74,6,0.14)";
+      ctx.fillRect(sx, sy, 2, 2);
+    }
+
+    /* Cornice interna sottile */
+    ctx.strokeStyle = "rgba(92, 62, 5, 0.3)";
+    ctx.lineWidth = 1;
+    ctx.strokeRect(6, 6, w - 12, h - 12);
+
+    /* Testo centrale "Gratta qui" */
+    ctx.fillStyle = "rgba(56, 38, 4, 0.88)";
+    ctx.font = "700 13px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText("✦  GRATTA QUI  ✦", w / 2, h / 2);
+  }
+
+  function setupScratchCanvas(idx) {
+    var canvas = document.getElementById("scratchCanvas" + idx);
+    if (!canvas) return null;
+    if (ticket.revealed[idx]) {
+      markZoneRevealedUI(idx, false);
+      return { redraw: function() {} };
+    }
+    drawGoldFoil(canvas);
+
+    var drawing = false;
+    var lastPt = null;
+    var strokeCount = 0;
+
+    function getLocalPoint(clientX, clientY) {
+      var rect = canvas.getBoundingClientRect();
+      return { x: clientX - rect.left, y: clientY - rect.top, rect: rect };
+    }
+
+    function eraseSegment(fromPt, toPt) {
+      if (ticket.revealed[idx]) return;
+      var ctx = canvas.getContext("2d");
+      if (!ctx) return;
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      ctx.save();
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.globalCompositeOperation = "destination-out";
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      ctx.lineWidth = 36;
+      ctx.beginPath();
+      ctx.moveTo(fromPt.x, fromPt.y);
+      ctx.lineTo(toPt.x, toPt.y);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(toPt.x, toPt.y, 18, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function checkProgress() {
+      if (ticket.revealed[idx]) return;
+      try {
+        var ctx = canvas.getContext("2d");
+        var w = canvas.width;
+        var h = canvas.height;
+        if (!ctx || w <= 0 || h <= 0) return;
+        var data = ctx.getImageData(0, 0, w, h).data;
+        var total = 0;
+        var cleared = 0;
+        var step = 12;
+        for (var y = 0; y < h; y += step) {
+          for (var x = 0; x < w; x += step) {
+            total++;
+            if (data[(y * w + x) * 4 + 3] < 110) cleared++;
+          }
+        }
+        if (total > 0 && (cleared / total) >= REVEAL_THRESHOLD) {
+          revealZone(idx, true);
+        }
+      } catch (e) {}
+    }
+
+    function onStart(clientX, clientY) {
+      if (ticket.revealed[idx]) return;
+      drawing = true;
+      var pt = getLocalPoint(clientX, clientY);
+      lastPt = pt;
+      eraseSegment(pt, pt);
+      spawnSparkles(clientX, clientY, 4);
+      strokeCount++;
+    }
+
+    function onMove(clientX, clientY) {
+      if (!drawing || ticket.revealed[idx]) return;
+      var pt = getLocalPoint(clientX, clientY);
+      eraseSegment(lastPt || pt, pt);
+      lastPt = pt;
+      strokeCount++;
+      if (strokeCount % 3 === 0) spawnSparkles(clientX, clientY, 2);
+      if (strokeCount % 8 === 0) checkProgress();
+    }
+
+    function onEnd() {
+      if (!drawing) return;
+      drawing = false;
+      lastPt = null;
+      checkProgress();
+    }
+
+    if (window.PointerEvent) {
+      canvas.addEventListener("pointerdown", function(e) {
+        if (e.button && e.button !== 0) return;
+        try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
+        onStart(e.clientX, e.clientY);
+      });
+      canvas.addEventListener("pointermove", function(e) {
+        onMove(e.clientX, e.clientY);
+      });
+      canvas.addEventListener("pointerup", onEnd);
+      canvas.addEventListener("pointercancel", onEnd);
+    } else {
+      canvas.addEventListener("mousedown", function(e) { onStart(e.clientX, e.clientY); });
+      window.addEventListener("mousemove", function(e) { onMove(e.clientX, e.clientY); });
+      window.addEventListener("mouseup", onEnd);
+      canvas.addEventListener("touchstart", function(e) {
+        if (e.touches && e.touches[0]) {
+          e.preventDefault();
+          onStart(e.touches[0].clientX, e.touches[0].clientY);
+        }
+      }, { passive: false });
+      canvas.addEventListener("touchmove", function(e) {
+        if (e.touches && e.touches[0]) {
+          e.preventDefault();
+          onMove(e.touches[0].clientX, e.touches[0].clientY);
+        }
+      }, { passive: false });
+      canvas.addEventListener("touchend", onEnd);
+      canvas.addEventListener("touchcancel", onEnd);
+    }
+
+    return {
+      redraw: function() {
+        if (!ticket.revealed[idx] && strokeCount === 0) {
+          drawGoldFoil(canvas);
+        }
+      }
+    };
+  }
+
+  /* -------------------------------------------------------------
+     COPIA NEGLI APPUNTI (con fallback sicuro per WebView)
+  ------------------------------------------------------------- */
+  function copyText(text, onDone) {
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function() {
+          onDone(true);
+        }).catch(function() {
+          fallbackCopy(text, onDone);
+        });
+        return;
+      }
+    } catch (e) {}
+    fallbackCopy(text, onDone);
+  }
+
+  function fallbackCopy(text, onDone) {
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "-9999px";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      var ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      onDone(Boolean(ok));
+    } catch (e) {
+      onDone(false);
+    }
+  }
+
+  /* -------------------------------------------------------------
+     PANNELLO MITTENTE NASCOSTO (?crea=1)
+  ------------------------------------------------------------- */
+  function initCreatorPanel() {
+    if (!params.crea) return;
+    var panel = document.getElementById("creatorPanel");
+    if (!panel) return;
+    panel.classList.add("is-open");
+
+    var pCaffe = document.getElementById("previewMsgCaffe");
+    var pAper = document.getElementById("previewMsgAperitivo");
+    if (pCaffe) pCaffe.textContent = PRIZES.caffe.message;
+    if (pAper) pAper.textContent = PRIZES.aperitivo.message;
+
+    var input = document.getElementById("creatorNameInput");
+    var out = document.getElementById("creatorLinkOutput");
+    var copyBtn = document.getElementById("copyLinkBtn");
+    var waBtn = document.getElementById("sendLinkWaBtn");
+    var previewBtn = document.getElementById("previewLinkBtn");
+    var openModalBtn = document.getElementById("openResetModalBtn");
+    var modal = document.getElementById("resetModal");
+    var cancelBtn = document.getElementById("cancelResetBtn");
+    var confirmBtn = document.getElementById("confirmResetBtn");
+
+    function buildLink() {
+      var clean = sanitizeName(input ? input.value : "");
+      var base = window.location.href.split("#")[0].split("?")[0];
+      return clean ? base + "?nome=" + encodeURIComponent(clean) : base;
+    }
+
+    function updateLinkUI() {
+      var link = buildLink();
+      if (out) out.textContent = link;
+      if (waBtn) {
+        var clean = sanitizeName(input ? input.value : "");
+        var greeting = clean ? "Ciao " + clean + "! " : "Ciao! ";
+        var txt = greeting + "Ti ho preparato un Gratta e Vinci di Natale 2026 🎄✨ Apri e gratta qui: " + link;
+        waBtn.href = "https://wa.me/?text=" + encodeURIComponent(txt);
+      }
+    }
+
+    if (input) input.addEventListener("input", updateLinkUI);
+    if (copyBtn) {
+      copyBtn.addEventListener("click", function() {
+        copyText(buildLink(), function(ok) {
+          copyBtn.textContent = ok ? "✅ Link copiato!" : "Copia manualmente sopra";
+          setTimeout(function() { copyBtn.textContent = "📋 Copia link"; }, 2000);
+        });
+      });
+    }
+    if (previewBtn) {
+      previewBtn.addEventListener("click", function() {
+        window.open(buildLink(), "_blank", "noopener,noreferrer");
+      });
+    }
+    if (openModalBtn && modal) {
+      openModalBtn.addEventListener("click", function() { modal.classList.add("is-open"); });
+    }
+    if (cancelBtn && modal) {
+      cancelBtn.addEventListener("click", function() { modal.classList.remove("is-open"); });
+    }
+    if (modal) {
+      modal.addEventListener("click", function(e) {
+        if (e.target === modal) modal.classList.remove("is-open");
+      });
+    }
+    if (confirmBtn) {
+      confirmBtn.addEventListener("click", function() {
+        clearAllLayers(function() {
+          window.location.reload();
+        });
+      });
+    }
+
+    updateLinkUI();
+  }
+
+  /* -------------------------------------------------------------
+     AVVIO
+  ------------------------------------------------------------- */
+  function bootstrap() {
+    initOrLoadTicket();
+    renderTicket();
+    resizeBgCanvases();
+    animateSnow();
+    ChristmasMusicBox.init();
+
+    for (var i = 0; i < 3; i++) {
+      scratchControllers.push(setupScratchCanvas(i));
+    }
+
+    var revealBtns = document.querySelectorAll("[data-reveal]");
+    for (var b = 0; b < revealBtns.length; b++) {
+      (function(btn) {
+        btn.addEventListener("click", function() {
+          var idx = parseInt(btn.getAttribute("data-reveal"), 10);
+          if (!isNaN(idx)) revealZone(idx, true);
+        });
+      })(revealBtns[b]);
+    }
+
+    var copyResBtn = document.getElementById("copyResultBtn");
+    var copyResLabel = document.getElementById("copyBtnLabel");
+    if (copyResBtn) {
+      copyResBtn.addEventListener("click", function() {
+        var prize = PRIZES[ticket.prizeId] || PRIZES.caffe;
+        copyText(prize.message, function(ok) {
+          copyResBtn.classList.toggle("is-done", ok);
+          if (copyResLabel) copyResLabel.textContent = ok ? "Messaggio copiato!" : "Errore copia";
+          setTimeout(function() {
+            copyResBtn.classList.remove("is-done");
+            if (copyResLabel) copyResLabel.textContent = "Copia risultato";
+          }, 2400);
+        });
+      });
+    }
+
+    var resizeTimer = null;
+    window.addEventListener("resize", function() {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(function() {
+        resizeBgCanvases();
+        for (var j = 0; j < scratchControllers.length; j++) {
+          if (scratchControllers[j] && scratchControllers[j].redraw) {
+            scratchControllers[j].redraw();
+          }
+        }
+      }, 150);
+    });
+
+    initCreatorPanel();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", bootstrap);
+  } else {
+    bootstrap();
+  }
+})();
+</script>
+</body>
+
+</html>
