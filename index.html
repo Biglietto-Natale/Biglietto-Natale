@@ -1647,8 +1647,14 @@
 
     function activatePlayback() {
       wantsPlay = true;
+      userMuted = false;
       setPlaybackSession();
       var c = ensureContext();
+      try {
+        if (masterGain && c) {
+          masterGain.gain.setTargetAtTime(0.24, c.currentTime, 0.02);
+        }
+      } catch (e) {}
       if (!c) { syncUI(); return; }
       playSilentUnlockBuffer();
       try {
@@ -1683,6 +1689,11 @@
       wantsPlay = false;
       stopScheduler();
       try {
+        if (masterGain && ctx) {
+          masterGain.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.01);
+        }
+      } catch (e) {}
+      try {
         if (ctx && ctx.state === "running" && ctx.suspend) {
           var p = ctx.suspend();
           if (p && typeof p.then === "function") {
@@ -1712,20 +1723,43 @@
       }
     }
 
+    var initialized = false;
+    var userMuted = false;
+
     function init() {
       pillEl = document.getElementById("musicPill");
       labelEl = document.getElementById("musicLabel");
+      if (initialized) {
+        syncUI();
+        return;
+      }
+      initialized = true;
+
       if (pillEl) {
+        pillEl.addEventListener("pointerdown", function(e) {
+          e.stopPropagation();
+        });
+        pillEl.addEventListener("touchstart", function(e) {
+          e.stopPropagation();
+        }, { passive: true });
         pillEl.addEventListener("click", function(e) {
+          e.preventDefault();
           e.stopPropagation();
           detachUnlockListeners();
-          toggle();
+          if (wantsPlay || isRunning()) {
+            userMuted = true;
+            pausePlayback();
+          } else {
+            userMuted = false;
+            activatePlayback();
+          }
         });
       }
-      /* Listener globale primo tocco: ESCLUDE esplicitamente #musicPill per evitare race condition */
+      /* Listener globale primo tocco: ESCLUDE #musicPill, .lang-pill e rispetto userMuted */
       unlockHandlerBound = function(e) {
+        if (userMuted) return;
         try {
-          if (e && e.target && e.target.closest && e.target.closest("#musicPill")) return;
+          if (e && e.target && e.target.closest && e.target.closest("#musicPill, .lang-pill")) return;
         } catch (err) {}
         if (unlocked && isRunning()) {
           detachUnlockListeners();
